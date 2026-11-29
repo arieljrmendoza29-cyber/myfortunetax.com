@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#006B48">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
   --cream:#FBF7EF;--paper:#FFFFFF;--ink:#1D1D1B;--muted:#6B675F;--line:#EADFC9;
@@ -152,6 +152,54 @@ a{color:var(--emerald)}
 .pdfmode .row{padding:7px 12px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
+
+/* ===== FTA luxury theme ===== */
+:root{--cream:#FAF6EC;--paper:#FFFFFF;--ink:#141414;--muted:#55534E;--line:#E4D9C2;--emerald:#006B43;--emerald-deep:#004F32;--mint:#EEF4EF;
+  --gold:#A58A5B;--gold-soft:#EACD91;--gold-text:#8A6F3E;--gold-tint:#F6EEDC;--black:#0A0A0A;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif}
+body .sheet{border:1px solid var(--gold);border-radius:4px;box-shadow:0 0 0 6px var(--cream),0 0 0 7px rgba(165,138,91,.45)}
+body .sheet .hero{background:radial-gradient(120% 140% at 100% 0%,#0E4A31 0%,#06231A 45%,var(--black) 100%);border:1px solid var(--gold);border-radius:4px;box-shadow:inset 0 0 0 5px var(--black),inset 0 0 0 6px rgba(234,205,145,.35)}
+body .sheet .hero:after{background:radial-gradient(circle,rgba(234,205,145,.18),transparent 70%)}
+body .sheet .kicker{color:var(--gold-soft);letter-spacing:4px;font-size:11px}
+body .sheet .hero h1{font-family:var(--serif)!important;font-weight:600;font-size:clamp(34px,6vw,50px);letter-spacing:.01em}
+body .sheet .hero h1 em{font-style:italic!important;color:var(--gold-soft)!important}
+body .sheet .hero p{color:#E8E2D2}
+body .sheet .cap{display:none}
+body .sheet .pill{background:transparent;border:1px solid var(--gold-soft);color:var(--gold-soft);border-radius:2px;letter-spacing:1.5px;text-transform:uppercase;font-size:11px;padding:6px 14px}
+body .sheet .dl{background:linear-gradient(180deg,#D9BC82,#A58A5B);color:var(--black);border-radius:2px;letter-spacing:1px;text-transform:uppercase;font-size:11px;font-weight:700;padding:10px 18px}
+body .sheet .sec-h .ic{display:none}
+body .sheet .sec-h:before{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex:none}
+body .sheet .sec-h h2{font-family:var(--serif)!important;color:var(--ink);font-size:30px;font-weight:600}
+body .sheet .sec-h:after{height:1px;background:linear-gradient(90deg,var(--gold),rgba(165,138,91,0))}
+body .sheet .goal{border-radius:3px;border-left:2px solid var(--gold)}
+body .sheet .night,body .sheet .ev{border-radius:3px;border:1px solid var(--line);border-top:2px solid var(--gold)}
+body .sheet .night h3,body .sheet .ev h3{font-family:var(--serif)!important;color:var(--emerald);font-size:22px;font-weight:600}
+body .sheet .time{background:var(--black);color:var(--gold-soft);border-radius:2px;letter-spacing:.5px}
+body .sheet .when{background:var(--gold-tint);color:var(--gold-text);border-radius:2px}
+body .sheet .zoom{border:1px solid var(--gold);border-radius:3px}
+body .sheet .zbtn{background:var(--emerald);border-radius:2px;letter-spacing:1px;text-transform:uppercase;font-size:12px}
+body .sheet .copy{border-radius:2px;border-color:var(--gold);color:var(--gold-text);background:transparent}
+body .sheet .ready div{background:var(--black);color:var(--gold-soft);border-radius:3px;border:1px solid rgba(234,205,145,.35);letter-spacing:1px;text-transform:uppercase;font-size:11px;padding:16px 8px}
+body .sheet .ready span{display:none}
+body .sheet .cls-head{color:var(--gold-text)}
+body .sheet .row{border-radius:3px}
+body .sheet .num{background:var(--black);color:var(--gold-soft);font-size:12px}
+body .sheet .date{color:var(--emerald)}
+body .sheet .t-workshop,body .sheet .t-celebrate{background:var(--gold-tint);color:var(--gold-text)}
+body .sheet .t-lesson,body .sheet .t-exam{background:var(--mint);color:var(--emerald)}
+body .sheet .tag,body .sheet .ctime,body .sheet .badge{border-radius:2px}
+body .sheet .ctime{color:var(--gold-text);opacity:1}
+body .sheet .badge{background:var(--emerald)}
+body .sheet .row.next{border:1px solid var(--gold);box-shadow:0 6px 18px rgba(165,138,91,.18)}
+body .sheet .row.gold{background:linear-gradient(90deg,#FFFDF7,var(--gold-tint));border-color:var(--gold)}
+body .sheet .row.gold .num{background:linear-gradient(180deg,#D9BC82,#A58A5B);color:var(--black)}
+body .sheet .row.break .num{background:#D8CDB6;color:#fff}
+body .sheet .after{background:var(--black);border-radius:3px;border:1px solid var(--gold);color:#EDE6D6}
+body .sheet .after b{color:var(--gold-soft)}
+body .sheet .close p{font-family:var(--serif)!important;font-size:26px;color:var(--emerald)}
+body .sheet .close small,body .sheet .foot{color:var(--gold-text)}
+body .sheet.pdfmode{border:none;box-shadow:none;border-radius:0}
+body .sheet.pdfmode .row.next{border:1px solid var(--line);box-shadow:none}
 </style>
 </head>
 <body>
