@@ -90,6 +90,7 @@ a{color:var(--emerald)}
 .row.break .date,.row.break .title{color:var(--muted);font-style:italic}
 .row.done{opacity:.6}
 .row.next{border:2px solid var(--emerald);box-shadow:0 6px 18px rgba(0,107,72,.12)}
+.ctime{display:inline-block;margin-left:8px;font-size:10px;font-weight:700;letter-spacing:.5px;padding:2px 9px;border-radius:999px;border:1px solid currentColor;opacity:.8;vertical-align:1px;white-space:nowrap}
 .badge{display:inline-block;margin-left:8px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:var(--emerald);color:#fff;vertical-align:1px}
 @media (max-width:640px){
   .cls-head{display:none}
@@ -236,15 +237,15 @@ var DEFAULT = {
     ["2","Thu Nov 12","Filing statuses and dependents","Lesson"],
     ["3","Sun Nov 15","Form 8867, W-2s, and client intake","Workshop"],
     ["4","Thu Nov 19","Self-employment and Schedule C","Lesson"],
-    ["5","Sun Nov 22","Software day 1: W-2 returns","Workshop"],
+    ["–","Sun Nov 22","No class. Moved to Sun Nov 29","No class"],
     ["–","Thu Nov 26","No class. Happy Thanksgiving!","No class"],
-    ["6","Sun Nov 29","Software day 2: Schedule C returns","Workshop"],
-    ["7","Thu Dec 3","Credits and Michigan returns","Lesson"],
-    ["8","Sun Dec 6","Full return, e-file, and refunds","Workshop"],
-    ["9","Thu Dec 10","Pricing, contracts, and ethics","Lesson"],
-    ["10","Sun Dec 13","TaxNitro, bookkeeping, and refund status","Workshop"],
-    ["11","Thu Dec 17","Final exam","Exam"],
-    ["12","Sun Dec 20","Graduation and tax season kickoff!","Celebrate"]
+    ["5","Sun Nov 29","Software day 1: W-2 returns","Workshop"],
+    ["6","Thu Dec 3","Credits and Michigan returns","Lesson"],
+    ["7","Sun Dec 6","Software day 2: Schedule C returns","Workshop"],
+    ["8","Thu Dec 10","Pricing, contracts, and ethics","Lesson"],
+    ["9","Sun Dec 13","Full return, e-file, and refunds","Workshop"],
+    ["10","Thu Dec 17","TaxNitro, bookkeeping, and refund status","Workshop","8:30 – 10:00 PM"],
+    ["11","Sun Dec 20","Final exam + graduation!","Exam","6:00 – 8:30 PM"]
   ],
   events:[
     ["Community event","TBD","Details coming soon. Stay tuned!"],
@@ -299,7 +300,7 @@ function render(d){
 
   var today=todayET(),nextFound=false;
   $("classes").innerHTML=(d.classes||[]).map(function(c){
-    var num=c[0],date=c[1],title=c[2],type=String(c[3]||"").trim(),t=type.toLowerCase();
+    var num=c[0],date=c[1],title=c[2],type=String(c[3]||"").trim(),t=type.toLowerCase(),when=String(c[4]||"").trim();
     var isBreak=/no class|break|off/.test(t);
     var cls="row"+(isBreak?" break":"")+(/exam|celebrat|graduat/.test(t)?" gold":"");
     var dt=parseDate(date,I["Year"]),badge="";
@@ -308,7 +309,7 @@ function render(d){
       else if(!nextFound){nextFound=true;cls+=" next";badge='<span class="badge">'+(+dt===+today?"Today":"Up next")+'</span>';}
     }
     var tag=isBreak||!type?"":'<span class="tag t-'+(t.split(/\s/)[0].replace(/[^a-z]/g,"")||"lesson")+'">'+esc(type)+'</span>';
-    return '<div class="'+cls+'"><span class="num">'+esc(num||"–")+'</span><span class="date">'+esc(date)+'</span><span class="title">'+esc(title)+tag+badge+'</span></div>';
+    return '<div class="'+cls+'"><span class="num">'+esc(num||"–")+'</span><span class="date">'+esc(date)+'</span><span class="title">'+esc(title)+tag+(when?'<span class="ctime">'+esc(when)+'</span>':'')+badge+'</span></div>';
   }).join("");
   $("after").innerHTML=richB(I["After note"]||"");
   $("after").style.display=I["After note"]?"":"none";
