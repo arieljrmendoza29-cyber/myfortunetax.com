@@ -759,7 +759,7 @@ var TEAM = [
   {name:"Noora Altai",   role:"Tax Strategist", tag:"Returning", cal:"https://links.myfortunetax.com/widget/booking/yx4eghgTsCNleV7wsUI4", img:IMG_BASE+"noor-altai.webp",    email:"noorafortunetaxadvisors@gmail.com", days:[1,1,1,1,1,1,1], hours:"Weekdays from 6pm, Saturday from 2pm, Sunday all day"},
   {name:"Mariah Allen",  role:"Tax Strategist", tag:"New",       cal:"https://links.myfortunetax.com/widget/booking/D4yfzvFILd8QjezRPpzK", img:IMG_BASE+"mariah-allen.webp",  email:"mariah.fortunetaxadvisors@gmail.com", days:[1,1,1,1,1,1,1], hours:"Monday 1pm to 8pm, Tuesday 10am to 8pm, Wednesday to Sunday 3pm to 8pm"},
   {name:"Charlotte Payne",role:"Tax Strategist",tag:"New",       cal:"https://links.myfortunetax.com/widget/booking/xtMetaeO7qe76e2t6OQs", img:IMG_BASE+"charlotte-payne.webp", email:"charlottetaxadvisorfta@gmail.com", days:[1,1,1,1,1,1,1], hours:"Sunday to Thursday 5pm to 8pm, Friday and Saturday 10am to 8pm"},
-  {name:"Tyleace Hinton", role:"Tax Strategist",tag:"New",       img:null, email:null, days:null, hours:null},
+  {name:"Tyleace Hinton", role:"Tax Strategist",tag:"New",       soon:true, img:null, email:null, days:null, hours:null},
   {name:"Keisha Sanford", role:"Tax Strategist",tag:"New",        cal:"https://links.myfortunetax.com/widget/booking/dWNkOMcyArdRNwlKRuNy", img:IMG_BASE+"keisha-sanford.webp", email:"keishasanfordfta@gmail.com", days:[0,0,1,1,1,1,1], hours:"Tuesday to Friday 10am to 4pm, Saturday 11am to 5pm (9am to 3pm and 10am to 4pm Central)"},
   {name:"Alonna Stigger", role:"Tax Strategist",tag:"New",        cal:"https://links.myfortunetax.com/widget/booking/ivzD49BNpNoy9GKyPFSy", img:IMG_BASE+"alonna-stigger-2.webp", email:"alonnam.fortunetaxadvisors@gmail.com", days:[1,1,1,0,0,1,1], hours:"Monday and Tuesday 6pm to 9pm, every other Friday 6pm to 9pm, weekends by appointment"},
   {name:"Tenna Harris",   role:"Tax Strategist",tag:"New",        cal:"https://links.myfortunetax.com/widget/booking/m04OutWdtOgxH4Cm9i2K", img:IMG_BASE+"tenna-harris-4.webp", email:"tennaFTA@gmail.com", days:[1,1,1,1,1,1,1], hours:"Monday and Wednesday after 2pm, Tuesday and Thursday to Sunday all day"},
@@ -865,7 +865,13 @@ function renderPanel(i,silent){
   rows.push('<li class="row" style="--i:1"><div class="tile">'+ICON.cal+'<span class="num">2</span></div><div class="info"><span class="type">Availability · Eastern Time (ET)</span>'+(p.hours?'<span class="text">'+esc(p.hours)+'</span>'+daysHTML+status:'<span class="soon">Hours coming soon</span>')+'</div></li>');
   rows.push('<li class="row" style="--i:2"><div class="tile">'+ICON.mail+'<span class="num">3</span></div><div class="info"><span class="type">Contact</span>'+(p.email?'<a class="ulink" href="mailto:'+esc(p.email)+'">'+esc(p.email).replace('@','<wbr>@')+'</a>':'<span class="soon">Email coming soon</span>')+(p.phone?'<span class="text">Phone: <a class="ulink" href="tel:+1'+p.phone.replace(/\D/g,'')+'">'+esc(p.phone)+'</a></span>':'')+'<span class="text muted">Office: <a class="ulink" href="tel:'+OFFICE_TEL+'">'+OFFICE+'</a></span></div></li>');
   look.innerHTML='<ul class="rows" role="list">'+rows.join("")+'</ul>';
-  if(p.cal){
+  var bb=document.getElementById("b-btn");bb.removeAttribute("aria-disabled");bb.removeAttribute("tabindex");bb.style.pointerEvents="";bb.style.opacity="";bb.querySelector("svg").style.display="";
+  if(p.soon){ /* soon:true = not taking clients yet: no booking, no form link */
+    document.getElementById("b-title").textContent=first+" is joining soon";
+    document.getElementById("b-label").textContent="Coming Soon";
+    bb.removeAttribute("href");bb.setAttribute("aria-disabled","true");bb.setAttribute("tabindex","-1");bb.style.pointerEvents="none";bb.style.opacity=".55";bb.querySelector("svg").style.display="none";
+    document.getElementById("b-note").textContent="Please choose another strategist to book today.";
+  }else if(p.cal){
     document.getElementById("b-title").textContent="Book with "+first;
     document.getElementById("b-label").textContent="Book an Appointment with "+first;
     document.getElementById("b-btn").href=p.cal;
