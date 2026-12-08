@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTA Team Portal</title>
+<meta name="description" content="Training, marketing and links for the Fortune Tax Advisors team.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" type="image/png" href="/favicon.png">
+<!-- PORTAL START (everything below also goes in the TaxNitro version) -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+.fp{--cream:#FAF6EC;--ink:#141414;--muted:#55534E;--line:#E4D9C2;--emerald:#006B43;--gold:#A58A5B;--gold-soft:#EACD91;--serif:"Cormorant Garamond",Georgia,serif;
+  display:grid;grid-template-columns:300px minmax(0,1fr);height:100vh;height:100dvh;font:15px/1.5 Inter,Arial,sans-serif;color:var(--ink);background:var(--cream);text-align:left}
+body:has(.fp){margin:0}
+.fp *{box-sizing:border-box;font-variant-numeric:lining-nums}
+.fp h1,.fp h2,.fp h3,.fp p,.fp ul{margin:0}
+.fp :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fp-side{background:radial-gradient(ellipse 120% 40% at 100% 0,rgba(0,107,67,.5),transparent 70%),#0A0A0A;color:#FAF6EC;overflow-y:auto;padding:22px 14px 30px;border-right:1px solid var(--gold)}
+.fp-logo{display:block;width:190px;max-width:80%;margin:0 8px 6px}
+.fp .fp-name{font-size:12px;font-weight:600;letter-spacing:.24em;color:var(--gold-soft);margin:0 8px 16px}
+.fp-side details{border-top:1px solid rgba(234,205,145,.2);padding:4px 0}
+.fp-side summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 10px;font-weight:600;color:var(--gold-soft);border-radius:8px}
+.fp-side summary::-webkit-details-marker{display:none}
+.fp-side summary::after{content:"+";font-size:18px;line-height:1}
+.fp-side details[open]>summary::after{content:"\2212"}
+.fp-side a{display:block;padding:9px 12px;border-radius:8px;color:#F3EEE0;text-decoration:none;font-size:14px;line-height:1.35}
+.fp-side a small{display:block;font-size:12px;color:#BDB6A4}
+.fp-side a:hover,.fp-side summary:hover{background:rgba(255,255,255,.08)}
+.fp-side a[aria-current]{background:var(--emerald);color:#fff}
+.fp-side a[aria-current] small{color:#DCEBE3}
+.fp-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.fp-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.fp-bar h1{flex:1;min-width:140px;font:600 27px/1.15 var(--serif);color:var(--emerald)}
+.fp-btn{cursor:pointer;display:inline-block;background:#fff;color:var(--emerald);border:1.5px solid var(--emerald);border-radius:8px;font:600 14px Inter,Arial,sans-serif;padding:9px 14px;text-decoration:none}
+.fp-btn.solid{background:var(--emerald);color:#fff}
+.fp [hidden]{display:none!important}
+.fp-menu{display:none}
+.fp-live{background:#FFF4D6;color:#5A430B;font-size:14px;padding:8px 20px;border-bottom:1px solid var(--line)}
+.fp-frame{flex:1;width:100%;border:0;background:#fff;min-height:0}
+.fp-page{flex:1;overflow-y:auto}
+.fp-in{max-width:980px;padding:clamp(20px,3vw,36px) clamp(20px,4vw,48px) 48px}
+/* banner on top of each portal page: logo, title, short text */
+.fp-hero{position:relative;overflow:hidden;padding:clamp(24px,3.5vw,42px) clamp(20px,4vw,48px);color:#FAF6EC;border-bottom:3px solid var(--gold);background:radial-gradient(ellipse 80% 130% at 100% 0,#006B43,transparent 70%),#0A0A0A}
+.fp-hero::after{content:"";position:absolute;right:-90px;top:50%;width:320px;height:320px;margin-top:-160px;border-radius:50%;border:1px solid rgba(234,205,145,.55);outline:1px solid rgba(234,205,145,.3);outline-offset:30px;pointer-events:none}
+.fp-hero>*{position:relative;z-index:1}
+.fp-hero img{display:block;width:170px;max-width:60%;margin-bottom:22px}
+.fp .fp-hero h2{font:500 clamp(34px,5vw,50px)/1.08 var(--serif);color:var(--gold-soft);max-width:18em}
+.fp .fp-hero p{max-width:58ch;margin-top:10px;color:#F3EEE0}
+.fp-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 4px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.fp-row b{display:block;color:var(--emerald);font-size:16px}
+.fp-row span span{color:var(--muted);font-size:14px}
+.fp-in a.fp-row,.fp-in .fp-v{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:15px 18px;margin-bottom:10px}
+.fp-in a.fp-row:hover{border-color:var(--emerald)}
+.fp-go{font-weight:600;color:var(--emerald);white-space:nowrap}
+.fp-in details{border-top:1px solid var(--line);padding:13px 4px}
+.fp-in summary{cursor:pointer;font-weight:600;color:var(--emerald)}
+.fp .fp-in details p{margin-top:8px}
+div.fp-row{padding:8px 4px}
+div.fp-v .fp-go{color:var(--muted);font-weight:500}
+div.fp-row span span{display:block}
+.fp-in ol{margin:0 0 22px;padding-left:22px}
+.fp-in li{margin:5px 0}
+.fp-in table{border-collapse:collapse;width:100%;margin-bottom:22px;font-size:15px}
+.fp-in th,.fp-in td{text-align:left;vertical-align:top;padding:9px 8px;border-top:1px solid var(--line);width:50%}
+.fp pre{overflow-wrap:anywhere}
+div.fp-row a{color:var(--emerald);font-weight:600}
+.fp .fp-gh{font:600 24px/1.2 var(--serif);margin:26px 0 8px}
+.fp-in>.fp-gh:first-child,#fp-sched .fp-gh{margin-top:0}
+.fp-class{display:grid;grid-template-columns:120px 1fr auto;gap:4px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 18px;margin-bottom:8px}
+.fp-class>b{color:var(--emerald)}
+.fp-class small{display:block;font-size:14px;color:var(--muted)}
+.fp-class.next{background:var(--emerald);border-color:var(--emerald);color:#fff;padding:18px}
+.fp-class.next>b,.fp-class.next small{color:var(--gold-soft)}
+.fp-class.next .fp-btn{border-color:#fff}
+.fp-tpl{border-top:1px solid var(--line);padding:18px 4px}
+.fp-tpl h3{font-size:16px;color:var(--emerald)}
+.fp-tpl pre{white-space:pre-wrap;font:15px/1.55 Inter,Arial,sans-serif;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0}
+.fp-rules{border-top:1px solid var(--line);padding:18px 4px}
+.fp .fp-rules ul{padding-left:20px;margin-top:6px}
+/* animation: only for people who have not turned motion off on their device */
+@keyframes fp-rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes fp-slide{from{opacity:0;transform:translateX(-10px)}}
+@keyframes fp-fade{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .fp-in>*,#fp-zoomlist>*,#fp-linklist>*,#fp-top10>*,#fp-more>*{animation:fp-rise .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms)}
+  .fp-side details[open]>a{animation:fp-slide .3s ease-out backwards;animation-delay:calc(var(--i,0)*25ms)}
+  .fp-side a,.fp-side summary,.fp-row,.fp-btn{transition:background-color .2s,color .2s,padding-left .2s,transform .15s}
+  .fp-side a:hover{padding-left:17px}
+  .fp-in a.fp-row:hover{transform:translateX(4px)}
+  .fp-hero>*{animation:fp-rise .6s cubic-bezier(.2,.7,.2,1) backwards}
+  .fp-hero h2{animation-delay:.1s}
+  .fp-hero p{animation-delay:.2s}
+  .fp-btn:active{transform:scale(.96)}
+  .fp-in details[open]>p{animation:fp-rise .3s ease-out}
+  .fp-title-in{animation:fp-slide .4s ease-out}
+  .fp-frame{animation:fp-fade .5s ease-out}
+  .fp.open .fp-side{animation:fp-fade .25s ease-out}
+}
+@media (max-width:820px){
+  .fp{display:flex;flex-direction:column}
+  .fp-side{display:none;flex:1;border:0}
+  .fp.open .fp-side{display:block}
+  .fp.open .fp-main{flex:none}
+  .fp.open .fp-main>:not(.fp-bar){display:none}
+  .fp{flex-direction:column}
+  .fp-main{order:0;flex:1}
+  .fp-side{order:1}
+  .fp-hero::after{display:none}
+  .fp-menu{display:inline-block}
+  .fp-class{grid-template-columns:1fr}
+  .fp-class .fp-btn{justify-self:start;margin-top:6px}
+  .fp-bar{padding:10px 12px}
+  .fp-bar h1{font-size:22px;order:-1;flex-basis:100%}
+  .fp.open .fp-opt{display:none}
+}
+</style>
+</head>
+<body>
+<div class="fta fp" id="fp">
+  <nav class="fp-side" id="fp-side" aria-label="Team portal">
+    <img class="fp-logo" src="https://myfortunetax.com/fta-logo-white-email.png" alt="Fortune Tax Advisors">
+    <p class="fp-name">TEAM PORTAL</p>
+    <div id="fp-nav"></div>
+  </nav>
+  <main class="fp-main">
+    <div class="fp-bar">
+      <h1 id="fp-title">Team Portal</h1>
+      <button class="fp-btn solid fp-menu" id="fp-menu" type="button" aria-controls="fp-side" aria-expanded="false">Menu</button>
+      <button class="fp-btn fp-opt" id="fp-copy" type="button" hidden>Copy link</button>
+      <a class="fp-btn fp-opt" id="fp-tab" target="_blank" rel="noopener" hidden>Open in new tab</a>
+    </div>
+    <div class="fp-live" id="fp-live" hidden>This is a live form. Anything you submit goes to the office as a real one.</div>
+    <iframe class="fp-frame" id="fp-frame" title="Selected page" allow="fullscreen; clipboard-write" allowfullscreen hidden></iframe>
+    <div class="fp-page" id="fp-page"><header class="fp-hero" id="fp-hero"></header><div class="fp-in" id="fp-in"></div></div>
+  </main>
+</div>
+
+<template id="fp-t-home">
+  <h2>Everything for the season, in one place.</h2>
+  <p>Choose a title from the menu and it opens here. Bookmark this page so you can come back when a client asks you something.</p>
+  <section id="fp-sched"></section>
+  <h3 class="fp-gh">Trainings and tools</h3>
+  <a class="fp-row" href="#zoom"><span><b>FTA Team Zoom Trainings</b><span>Every recorded training, newest first</span></span><span class="fp-go">Open</span></a>
+  <a class="fp-row" href="#olt-client"><span><b>Help a client with the app</b><span>App links, steps and a message to send</span></span><span class="fp-go">Open</span></a>
+  <a class="fp-row" href="#links"><span><b>All links</b><span>Every form, calendar and page</span></span><span class="fp-go">Open</span></a>
+  <a class="fp-row" href="#answers"><span><b>Quick answers</b><span>What to do when a client asks about the app</span></span><span class="fp-go">Open</span></a>
+  <a class="fp-row" href="#templates"><span><b>Marketing templates</b><span>Posts and messages ready to copy</span></span><span class="fp-go">Open</span></a>
+  <a class="fp-row" href="#checklist"><span><b>Team checklist</b><span>Your season checklist</span></span><span class="fp-go">Open</span></a>
+  <a class="fp-row" href="#reels"><span><b>Reels: top 10 tax questions</b><span>Short videos to share with clients</span></span><span class="fp-go">Open</span></a>
+</template>
+<template id="fp-t-links">
+  <h2>All links</h2>
+  <p>Every form, calendar and page. Open one here, or copy its link to send.</p>
+  <div id="fp-linklist"></div>
+</template>
+<template id="fp-t-zoom">
+  <h2>FTA Team Zoom Trainings</h2>
+  <p>Newest first.</p>
+  <div id="fp-zoomlist"></div>
+</template>
+<template id="fp-t-reels">
+  <h2>Top 10 tax questions</h2>
+  <p>Short vertical videos that answer what clients ask most. Watch one, then share it on your page.</p>
+  <div id="fp-top10"></div>
+  <h3 class="fp-gh">More reels</h3>
+  <div id="fp-more"></div>
+</template>
+<template id="fp-t-oltteam">
+  <h2>OLT for preparers</h2>
+  <p>This is the login for our team. Never send it to a client. Clients use the MyTaxOffice app.</p>
+  <div class="fp-row"><span><a href="https://www.mytaxoffice.com/main/pro/PinnacleFinancialGroup_Login.php" target="_blank" rel="noopener">Log in to OLT</a><span>Our side, for preparing returns. Opens in a new tab.</span></span><button class="fp-btn fp-cl" type="button" aria-label="Copy link: Log in to OLT">Copy link</button></div>
+  <h3 class="fp-gh">When you get a new app client</h3>
+  <ol><li>You get a "New app client" email when a client chooses you.</li><li>The client registers in the app with your passcode.</li><li>Log in to OLT to see the client and their documents.</li><li>Open the client in TaxNitro to read their intake answers.</li></ol>
+  <a class="fp-row" href="#olt-client"><span><b>Does your client need help with the app?</b><span>App links, steps and a message to send</span></span><span class="fp-go">Open</span></a>
+</template>
+<template id="fp-t-oltclient">
+  <h2>OLT for clients</h2>
+  <p>Clients use the MyTaxOffice app. They get these links and your passcode by email after the intake form. Use this page when they can't find that email or get stuck.</p>
+  <div class="fp-row"><span><a href="https://apps.apple.com/us/app/mytaxoffice/id830013854" target="_blank" rel="noopener">iPhone app</a><span>App Store</span></span><button class="fp-btn fp-cl" type="button" aria-label="Copy link: iPhone app">Copy link</button></div>
+  <div class="fp-row"><span><a href="https://play.google.com/store/apps/details?id=com.mytaxoffice" target="_blank" rel="noopener">Android app</a><span>Google Play</span></span><button class="fp-btn fp-cl" type="button" aria-label="Copy link: Android app">Copy link</button></div>
+  <div class="fp-row"><span><a href="https://www.mytaxoffice.com/cp/home/cp_login.php" target="_blank" rel="noopener">Client web login</a><span>On a computer, without the app</span></span><button class="fp-btn fp-cl" type="button" aria-label="Copy link: Client web login">Copy link</button></div>
+  <h3 class="fp-gh">What the client does</h3>
+  <ol><li>Download <b>MyTaxOffice</b>.</li><li>Tap <b>Register</b> and enter your passcode.</li><li>Go to <b>Document Upload</b>, choose the document type, then take a photo or upload a file.</li></ol>
+  <h3 class="fp-gh">Which document type to choose</h3>
+  <table><thead><tr><th>Document</th><th>Choose</th></tr></thead><tbody>
+  <tr><td>Driver's license or state ID</td><td>Identification</td></tr>
+  <tr><td>W-2</td><td>W2</td></tr>
+  <tr><td>1099</td><td>The one that matches the top of the form: 1099NEC, 1099G, 1099R, 1099INT</td></tr>
+  <tr><td>Social Security benefits statement</td><td>1099SSA</td></tr>
+  <tr><td>Business or side-hustle income records</td><td>Income</td></tr>
+  <tr><td>Social Security cards, birth certificates, 1098s, lease, college forms, IRS letters</td><td>Other, then type what it is in the Description box</td></tr></tbody></table>
+  <div class="fp-tpl"><h3>Message for a client who needs the app</h3><pre>Hi [Name], here's the MyTaxOffice app so you can send me your tax documents.
+
+iPhone: https://apps.apple.com/us/app/mytaxoffice/id830013854
+Android: https://play.google.com/store/apps/details?id=com.mytaxoffice
+Web: https://www.mytaxoffice.com/cp/home/cp_login.php
+
+Tap Register and use this passcode: [your passcode]
+Then go to Document Upload to add your documents. Please keep the passcode private.</pre><button class="fp-btn fp-cp" type="button">Copy text</button></div>
+</template>
+<template id="fp-t-soon">
+  <h2>Coming soon</h2>
+  <p>This one isn't ready to open yet. Ask Ariel if you need it now.</p>
+</template>
+<template id="fp-t-answers">
+  <h2>Quick answers</h2>
+  <p>About the new app intake.</p>
+  <details><summary>I got a "New app client" email. What do I do?</summary><p>The client chose you, and they are now assigned to you in TaxNitro. Tap <b>Log in to OLT</b> in the email to see them once they sign up in the app.</p></details>
+  <details><summary>Which passcode does my client use?</summary><p>Yours. The email sends your passcode automatically. If you need it, ask Ariel. Never post a passcode on social media.</p></details>
+  <details><summary>My client didn't get a text.</summary><p>Texts only go out if the client ticked the text box on the form. They still get the email. Ask them to check spam.</p></details>
+  <details><summary>My client hasn't signed up in the app.</summary><p>They get a reminder automatically after 2 days. If they still haven't signed up 3 days later, the office follows up.</p></details>
+  <details><summary>Who do I ask?</summary><p>Message Ariel or Samara.</p></details>
+</template>
+<template id="fp-t-templates">
+  <h2>Marketing templates</h2>
+  <p>Copy, paste, and make it sound like you.</p>
+  <div id="fp-tpls">
+  <div class="fp-tpl"><h3>Now booking: Facebook or Instagram post</h3><pre>Tax season is almost here. I'm a tax preparer with Fortune Tax Advisors, and I'm taking new clients now.
+
+Upload your documents from your phone and we handle the rest.
+
+Get started: myfortunetax.com</pre><button class="fp-btn fp-cp" type="button">Copy text</button></div>
+  <div class="fp-tpl"><h3>Personal invite: text or DM to someone you know</h3><pre>Hi [Name], I'm doing taxes this season with Fortune Tax Advisors. If you want me to do yours, you can sign up here: myfortunetax.com. You can send your documents from your phone.</pre><button class="fp-btn fp-cp" type="button">Copy text</button></div>
+  <div class="fp-tpl"><h3>Tax tip: story or reel caption</h3><pre>Tax tip: keep your W-2s, 1099s and receipts in one folder as they come in. It makes filing faster.
+
+Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><button class="fp-btn fp-cp" type="button">Copy text</button></div>
+  </div>
+  <div class="fp-rules"><h3>Always remember</h3><ul><li>Never guarantee refunds or amounts.</li><li>Never post client names, documents or passcodes.</li><li>Make sure your tax information is accurate.</li></ul></div>
+</template>
+
+<script>
+(function(){
+  var SHEET='https://script.google.com/macros/s/AKfycbyeGlib9vO0MVLkxg_7975FxzE15DoEuREo9Ehct5cbveEFx9ZNVsNrZpZOKjWcvQQevA/exec'; /* FTA Team Check-In Google Sheet */
+  var W='https://myfortunetax.com/', L='https://links.myfortunetax.com/widget/';
+
+  /* ZOOM TRAININGS, NEWEST FIRST. Add a new one at the top.
+     url = the Google Drive share link. Keep the Drive files shared with the team only, never "Anyone with the link". */
+  var ZOOM=[
+    {id:'zoom-8',   t:'Training #8',         s:'December 6, 2026 \u00b7 1 hr 40 min',  url:'https://drive.google.com/file/d/1UXgKWY-u9Tx_TDoelM6YZgmTBsrsyxtp/view'},
+    {id:'zoom-7-2', t:'Training #7, Part 2', s:'December 3, 2026 \u00b7 37 min',       url:'https://drive.google.com/file/d/1RswM69Ku_COIqxKh52d-D4tW77cFWeAQ/view'},
+    {id:'zoom-7',   t:'Training #7, Part 1', s:'December 3, 2026 \u00b7 1 hr 12 min',  url:'https://drive.google.com/file/d/1CYe4_bqo9MLaFu919v3Ytf1JB9CnCKxt/view'},
+    {id:'zoom-6',   t:'Training #6',         s:'November 29, 2026 \u00b7 1 hr 59 min', url:'https://drive.google.com/file/d/1EMAn7-1wfDQ4MsPl4C9nybzpeCvpz6QR/view'},
+    {id:'zoom-5',   t:'Training #5',         s:'November 19, 2026 \u00b7 1 hr 20 min', url:'https://drive.google.com/file/d/1O7obNxDuCtdvSnVRQReqdioBlEgZH7ON/view'},
+    {id:'zoom-4',   t:'Training #4',         s:'November 15, 2026 \u00b7 1 hr 21 min', url:'https://drive.google.com/file/d/1qg2IB9iC5ZjjwjuhyUwLug687EABenFr/view'},
+    {id:'zoom-3',   t:'Training #3',         s:'November 13, 2026 \u00b7 1 hr 53 min', url:'https://drive.google.com/file/d/14Qz9Pm5W_FrezdiRvfm5WxeNzew0_i-X/view'},
+    {id:'zoom-2',   t:'Training #2',         s:'November 8, 2026 \u00b7 1 hr 28 min',  url:'https://drive.google.com/file/d/1xs2-kfYDCm9eJdWAs-g8BtJrZBanNJt7/view'},
+    {id:'zoom-1',   t:'Training #1',         s:'November 5, 2026 \u00b7 43 min',       url:'https://drive.google.com/file/d/1klZAZUaRbxtFUzMllzbmeoGDV0gRXDOs/view'}
+  ];
+
+  /* REELS. q = the client's question, made = the video is finished, url = its Google Drive, Instagram or Facebook link */
+  var TOP10=[
+    {id:'reel-1',  t:'Filing basics',  q:'Do I need to file taxes, and how?', made:1, url:''},
+    {id:'reel-2',  t:'Refunds',        q:'Where is my refund?', made:1, url:''},
+    {id:'reel-3',  t:'Deductions',     q:'What expenses can I deduct?', made:1, url:''},
+    {id:'reel-4',  t:'Credits',        q:'Which tax credits do I qualify for?', url:''},
+    {id:'reel-5',  t:'Self-employed',  q:'How do freelancers pay taxes?', url:''},
+    {id:'reel-6',  t:'Small business', q:'What taxes does a small business pay?', url:''},
+    {id:'reel-7',  t:'Cost of help',   q:'Is a tax professional worth it?', url:''},
+    {id:'reel-8',  t:'IRS problems',   q:"What happens if I don't file?", url:''},
+    {id:'reel-9',  t:'Family',         q:'Can I claim my child as a dependent?', url:''},
+    {id:'reel-10', t:'Planning',       q:'How can I legally save on taxes?', url:''}
+  ];
+  var REELS=[
+    {id:'reel-folder', t:'Start your tax folder', made:1, url:''},
+    {id:'reel-before', t:'3 things before we file', made:1, url:''},
+    {id:'reel-life',   t:'Life insurance with Samara', made:1, url:''},
+    {id:'reel-hire',   t:'Hiring tax preparers', made:1, url:''},
+    {id:'reel-join',   t:'Join our team with Samara', made:1, url:''}
+  ];
+  TOP10.forEach(function(r,i){r.q=(i+1)+'. '+r.q;r.s=r.q});
+  function made(r){return r.made}
+
+  /* THE MENU. page = shown from this file, url = opens on the right, out = opens in a new tab (the site blocks being shown here) */
+  function book(id,name,cal){return {id:id,t:name,url:L+'booking/'+cal,live:1}}
+  var NAV=[
+    ['Start here',[{id:'home',t:'Welcome',page:'home'},{id:'schedule',t:'Training schedule',url:W+'training'},{id:'links',t:'All links',page:'links'},{id:'checklist',t:'Team checklist',url:'https://checklist.myfortunetax.com'},{id:'checkin',t:'Weekly team check-in',url:W+'team-checkin'}],1],
+    ['Marketing',[{id:'templates',t:'Templates to copy',page:'templates'},{id:'toolkit',t:'Marketing toolkit',url:W+'marketing.html'}]],
+    ['FTA Team Zoom Trainings',[{id:'zoom',t:'All trainings',page:'zoom'}].concat(ZOOM)],
+    ['Training',[{id:'app-video',t:'App intake video',url:''},{id:'forms-video',t:'Client forms video',url:'https://drive.google.com/file/d/10um7o4E8gj3U47NMQnaOChngU4EEtmUc/view'},{id:'answers',t:'Quick answers',page:'answers'}]],
+    ['OLT for preparers',[{id:'olt-team',t:'How to use it',page:'oltteam'},{id:'olt',t:'Log in to OLT',out:'https://www.mytaxoffice.com/main/pro/PinnacleFinancialGroup_Login.php'}]],
+    ['OLT for clients',[{id:'olt-client',t:'Help a client with the app',page:'oltclient'},{id:'ios',t:'iPhone app',out:'https://apps.apple.com/us/app/mytaxoffice/id830013854'},{id:'android',t:'Android app',out:'https://play.google.com/store/apps/details?id=com.mytaxoffice'},{id:'olt-web',t:'Client web login',out:'https://www.mytaxoffice.com/cp/home/cp_login.php'}]],
+    ['Client links',[{id:'become',t:'Become a Client form (basic intake)',url:L+'form/xqFUFSutcMqe2VJlpqVB',live:1},{id:'intake',t:'Tax season intake form (full)',url:L+'form/QT9YHqyl4gyLGAWkDCoh',live:1},{id:'popup',t:'Website pop-up form',url:L+'form/TnH6bccRCNnf3LLCWLKl',live:1},book('book','Tax strategy consultation (first available)','nb2GYnfODs4HN8FcD3og')]],
+    ['Preparer calendars',[book('samara','Samara Dean','END5QfhhAvR1rKpKzXvD'),book('alonna','Alonna Stigger','ivzD49BNpNoy9GKyPFSy'),book('angela','Angela Brown','a5NKKOpBA8juOtNfsxB3'),book('brandy','Brandy Pore','ocOs5S7YD5pVRTHwf6b1'),book('charlotte','Charlotte Payne','xtMetaeO7qe76e2t6OQs'),book('keisha','Keisha Sanford','dWNkOMcyArdRNwlKRuNy'),book('laran','Laran Morton','mi3iXmsc7JsbhgQbYOSZ'),book('mariah','Mariah Allen','D4yfzvFILd8QjezRPpzK'),book('noora','Noora Altai','yx4eghgTsCNleV7wsUI4'),book('shannon','Shannon Potts','KwyopwIut6tSw0pjk9Ax'),book('tenna','Tenna Harris','m04OutWdtOgxH4Cm9i2K')]],
+    ['Website pages',[{id:'web',t:'Home',url:W},{id:'services',t:'Services',url:W+'services'},{id:'team',t:'Our team',url:W+'team'},{id:'remote',t:'Remote tax filing',url:W+'remote-filing'},{id:'deductions',t:'Tax deductions guide',url:W+'deductions'},{id:'about',t:'About',url:W+'about'},{id:'privacy',t:'Privacy policy',url:W+'privacy-policy'}]],
+    ['Client resources',[{id:'taxforms',t:'Tax forms',url:W+'tax-forms'},{id:'taxnews',t:'Tax news',url:W+'tax-news'},{id:'pl',t:'Profit & Loss worksheet',url:W+'profit-and-loss'},{id:'plpdf',t:'Profit & Loss worksheet (PDF)',url:W+'forms/FTA-Profit-and-Loss-Worksheet.pdf'}]],
+    ['Hiring',[{id:'careers',t:'Careers page',url:W+'careers'},{id:'apply',t:'Job application',url:L+'form/bKhEQ8iKedM8YpkbjI17',live:1},book('intro','Intro call','bi7xp72DfxLc6O7qPYKC'),{id:'onboard',t:'Preparer onboarding form',url:L+'form/QnJK9Fxv2gMMG9atZKvc',live:1},{id:'offer',t:'Offer accepted page',url:W+'offer-accepted.html'},{id:'onboarded',t:'Onboarding complete page',url:W+'onboarding-complete.html'}]],
+    ['Log in',[{id:'taxnitro',t:'TaxNitro',out:'https://app.taxnitro.com/'}]],
+    ['Reels',[{id:'reels',t:'Top 10 tax questions',page:'reels'}].concat(TOP10.filter(made),REELS)]
+  ];
+
+  var $=function(i){return document.getElementById('fp-'+i)}, root=document.getElementById('fp'), items={};
+  function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+  NAV.forEach(function(g){
+    var d=el('details');d.open=!!g[2];d.appendChild(el('summary',g[0]));
+    g[1].forEach(function(x,i){
+      var a=el('a',x.t);a.style.setProperty('--i',i);if(x.s)a.appendChild(el('small',x.s));
+      if(x.out){a.href=x.out;a.target='_blank';a.rel='noopener';a.appendChild(el('small','Opens in a new tab'))}
+      else{a.href='#'+x.id;x.a=a;x.d=d;items[x.id]=x}
+      d.appendChild(a)});
+    $('nav').appendChild(d)});
+
+  function menu(open){root.classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open);$('menu').textContent=open?'Close menu':'Menu'}
+  function show(){
+    var x=items[location.hash.slice(1)]||items.home, page=x.page||(x.url?'':'soon');
+    Object.keys(items).forEach(function(k){items[k].a.removeAttribute('aria-current')});
+    x.a.setAttribute('aria-current','page');x.d.open=true;
+    $('title').textContent=x.t;replay($('title'),'fp-title-in');
+    $('copy').hidden=$('tab').hidden=!x.url;$('copy').textContent='Copy link';$('live').hidden=!x.live;
+    $('frame').hidden=true;$('frame').offsetWidth;$('frame').hidden=!!page; /* hide then show replays the fade */$('page').hidden=!page;
+    if(page){
+      $('frame').src='about:blank'; /* stops a video when you leave it */
+      $('in').replaceChildren(document.getElementById('fp-t-'+page).content.cloneNode(true));$('page').scrollTop=0;
+      var logo=el('img');logo.src='https://myfortunetax.com/fta-logo-white-email.png';logo.alt='Fortune Tax Advisors';
+      $('hero').replaceChildren(logo,$('in').firstElementChild,$('in').children[1]); /* every page starts with a title and one line of text */
+      if(page==='links')NAV.forEach(function(g){
+        var list=g[1].filter(function(y){return y.url||y.out});if(!list.length)return;
+        $('linklist').appendChild(el('h3',g[0],'fp-gh'));
+        list.forEach(function(y){
+          var u=y.url||y.out,r=el('div','','fp-row'),a=el('a',y.t),b=el('button','Copy link','fp-btn');
+          if(y.out){a.href=u;a.target='_blank';a.rel='noopener'}else a.href='#'+y.id;
+          b.type='button';b.setAttribute('aria-label','Copy link: '+y.t);b.onclick=function(){copy(b,u,'Copy link')};
+          r.appendChild(a);r.appendChild(b);$('linklist').appendChild(r)})});
+      if(page==='home')sched();
+      if(page==='templates')tpls();
+      if(page==='zoom')ZOOM.forEach(function(z){video('zoomlist',z,z.t,z.s)});
+      if(page==='reels'){TOP10.forEach(function(r){video('top10',r,r.q,r.t)});REELS.forEach(function(r){video('more',r,r.t,'')})}
+    }else{
+      var m=x.url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+      $('frame').title=x.t;$('tab').href=x.url;$('frame').src=m?'https://drive.google.com/file/d/'+m[1]+'/preview':x.url;
+    }
+    ['in','zoomlist','linklist','top10','more'].forEach(function(k){var b=$(k);if(b)[].forEach.call(b.children,function(c,i){c.style.setProperty('--i',Math.min(i,12))})});
+    menu(false);
+  }
+  /* TRAINING SCHEDULE on Welcome. Read from the same Google Sheet as myfortunetax.com/training; CLASSES is the backup if the sheet can't load. */
+  var CLASSES={info:{'Thursday time':'8:30 – 9:30 PM EST','Sunday time':'6:00 – 8:00 PM EST',Year:'2026'},classes:[
+    ['8','Thu Dec 10','Pricing, contracts, and ethics','Lesson'],
+    ['9','Sun Dec 13','Full return, e-file, and refunds','Workshop'],
+    ['10','Thu Dec 17','TaxNitro, bookkeeping, and refund status','Workshop','8:30 – 10:00 PM'],
+    ['11','Sun Dec 20','Final exam + graduation!','Exam','6:00 – 8:30 PM']]};
+  function sched(){
+    drawSched();
+    if(!sched.asked){sched.asked=1;fetch(SHEET+'?form=training').then(function(r){return r.json()}).then(function(d){if(d.classes&&d.classes.length){CLASSES=d;drawSched()}}).catch(function(){})}
+  }
+  function drawSched(){
+    var box=$('sched');if(!box)return;
+    var I=CLASSES.info||{}, today=new Date(new Date().toLocaleDateString('en-US',{timeZone:'America/New_York'}));
+    var list=CLASSES.classes.filter(function(c){
+      var d=new Date(c[1]+', '+(I.Year||2026)); /* classes end December 20; change here if a later season is added */
+      return d>=today&&d<=new Date(2026,11,20)&&!/no class/i.test(c[3])});
+    box.replaceChildren();if(!list.length)return;
+    box.appendChild(el('h3','Training schedule through December 20','fp-gh'));
+    list.forEach(function(c,i){
+      var r=el('div','','fp-class'+(i?'':' next')),t=el('span',c[2]);
+      var now=+new Date(c[1]+', '+(I.Year||2026))===+today;
+      var time=c[4]||(/^thu/i.test(c[1])?I['Thursday time']:I['Sunday time'])||'';
+      if(time&&!/EST/.test(time))time+=' EST';
+      t.appendChild(el('small',(i?'':now?'Today · ':'Next class · ')+time));
+      r.appendChild(el('b',c[1]));r.appendChild(t);
+      if(!i){var a=el('a',/^https:/.test(I['Zoom link']||'')?'Join Zoom':'See details','fp-btn');
+        if(a.textContent==='Join Zoom'){a.href=I['Zoom link'];a.target='_blank';a.rel='noopener'}else a.href='#schedule';
+        r.appendChild(a)}
+      box.appendChild(r)});
+  }
+  /* MARKETING TEMPLATES come from the sheet's "Marketing Templates" tab; the ones typed in this file are the backup. */
+  var TPL;
+  function tpls(){
+    drawTpls();
+    if(!TPL)fetch(SHEET+'?form=templates').then(function(r){return r.json()}).then(function(d){if(d.templates&&d.templates.length){TPL=d.templates;drawTpls()}}).catch(function(){})
+  }
+  function drawTpls(){
+    var box=$('tpls');if(!box||!TPL)return;
+    box.replaceChildren();
+    TPL.forEach(function(t){
+      var r=el('div','','fp-tpl'),b=el('button','Copy text','fp-btn fp-cp');b.type='button';
+      r.appendChild(el('h3',t[0]));r.appendChild(el('pre',t[1]));r.appendChild(b);box.appendChild(r)});
+  }
+  function video(box,v,title,sub){
+    var r=el(v.url?'a':'div','','fp-row fp-v'),s=el('span');if(v.url)r.href='#'+v.id;
+    s.appendChild(el('b',title));if(sub)s.appendChild(el('span',sub));
+    r.appendChild(s);r.appendChild(el('span',v.url?'Watch':'Coming soon','fp-go'));$(box).appendChild(r)}
+  function replay(e,c){e.classList.remove(c);e.offsetWidth;e.classList.add(c)}
+  function copy(b,text,label){navigator.clipboard.writeText(text).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent=label},1500)},function(){b.textContent="Couldn't copy"})}
+  $('menu').onclick=function(){menu(!root.classList.contains('open'))};
+  $('copy').onclick=function(){copy(this,$('tab').href,'Copy link')};
+  $('nav').addEventListener('click',function(e){if(e.target.closest('a[aria-current]'))menu(false)});
+  $('in').addEventListener('click',function(e){var c=e.target.closest('.fp-cl');if(c)copy(c,c.parentNode.querySelector('a').href,'Copy link');var b=e.target.closest('.fp-cp');if(b)copy(b,b.parentNode.querySelector('pre').textContent,'Copy text')});
+  addEventListener('hashchange',show);show();
+})();
+</script>
+</body>
+</html>
