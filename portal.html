@@ -40,6 +40,21 @@ body:has(.fp){margin:0}
 .fp-menu{display:none}
 .fp-live{background:#FFF4D6;color:#5A430B;font-size:14px;padding:8px 20px;border-bottom:1px solid var(--line)}
 .fp-frame{flex:1;width:100%;border:0;background:#fff;min-height:0}
+/* video with its transcript beside it, like Loom */
+.fp-watch{flex:1;display:flex;min-height:0}
+.fp-watch .fp-frame{min-width:0;background:#000}
+.fp-tx{flex:0 0 360px;display:flex;flex-direction:column;min-height:0;background:#fff;border-left:1px solid var(--line)}
+.fp-tx h2{font:600 16px Inter,Arial,sans-serif;color:var(--emerald);padding:14px 18px 0}
+.fp-tx-tools{display:flex;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.fp-tx-tools input{flex:1;min-width:0;font:15px Inter,Arial,sans-serif;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px}
+.fp-tx ol{list-style:none;margin:0;padding:6px 0 20px;overflow-y:auto;overscroll-behavior:contain}
+.fp-tx li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 18px;line-height:1.55}
+.fp-tx li b{color:var(--emerald);font-weight:600}
+.fp-tx.yt li{cursor:pointer}
+.fp-tx li.now{background:#EAF3EE;box-shadow:inset 4px 0 var(--emerald)}
+@media (hover:hover){.fp-tx.yt li:not(.now):hover{background:#F6F1E4}}
+@media (prefers-reduced-motion:no-preference){.fp-tx li{transition:background-color .3s}}
+@media (max-width:820px),(max-height:500px){.fp-watch{flex-direction:column}.fp-watch .fp-frame{flex:0 0 auto;aspect-ratio:16/9;height:auto}.fp-tx{flex:1;border-left:0;border-top:1px solid var(--line)}}
 .fp-page{flex:1;overflow-y:auto;overscroll-behavior:contain}
 .fp-in{max-width:980px;padding:clamp(20px,3vw,36px) clamp(20px,4vw,48px) 48px}
 /* banner on top of each portal page: logo, title, short text */
@@ -140,7 +155,14 @@ div.fp-row a{color:var(--emerald);font-weight:600;display:inline-block;padding:1
       <a class="fp-btn fp-opt" id="fp-tab" target="_blank" rel="noopener" hidden>Open in new tab</a>
     </div>
     <div class="fp-live" id="fp-live" hidden>This is a live form. Anything you submit goes to the office as a real one.</div>
-    <iframe class="fp-frame" id="fp-frame" title="Selected page" allow="fullscreen; clipboard-write" allowfullscreen hidden></iframe>
+    <div class="fp-watch" id="fp-watch">
+      <iframe class="fp-frame" id="fp-frame" title="Selected page" allow="fullscreen; clipboard-write" allowfullscreen hidden></iframe>
+      <aside class="fp-tx" id="fp-tx" aria-label="Transcript" hidden>
+        <h2>Transcript</h2>
+        <div class="fp-tx-tools"><button class="fp-btn" id="fp-txcopy" type="button">Copy</button><input id="fp-txfind" type="search" placeholder="Search" aria-label="Search the transcript"></div>
+        <ol id="fp-txlist"></ol>
+      </aside>
+    </div>
     <div class="fp-page" id="fp-page"><header class="fp-hero" id="fp-hero"></header><div class="fp-in" id="fp-in"></div></div>
   </main>
 </div>
@@ -286,7 +308,9 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
     ['Start here',[{id:'home',t:'Welcome',page:'home'},{id:'schedule',t:'Training schedule',url:W+'training'},{id:'links',t:'All links',page:'links'},{id:'checklist',t:'Team checklist',url:'https://checklist.myfortunetax.com'},{id:'checkin',t:'Weekly team check-in',url:W+'team-checkin'}],1],
     ['Marketing',[{id:'templates',t:'Templates to copy',page:'templates'},{id:'toolkit',t:'Marketing toolkit',url:W+'marketing.html'}]],
     ['FTA Team Zoom Trainings',[{id:'zoom',t:'All trainings',page:'zoom'}].concat(ZOOM)],
-    ['Training',[{id:'app-video',t:'App intake video',url:''},{id:'forms-video',t:'Client forms video',url:'https://drive.google.com/file/d/10um7o4E8gj3U47NMQnaOChngU4EEtmUc/view'},{id:'answers',t:'Quick answers',page:'answers'}]],
+    ['Training',[{id:'app-video',t:'App intake video',url:''},{id:'forms-video',t:'Client forms video',url:'https://drive.google.com/file/d/10um7o4E8gj3U47NMQnaOChngU4EEtmUc/view'},
+      /* tx = the transcript shown beside the video: one line per part, starting with its time. Any video in the menu can have one. */
+      {id:'templates-video',t:'How to add marketing templates',url:'',tx:'0:00 Here\'s how to add marketing templates to the FTA Team Portal, in under a minute.\n0:06 Everything lives in one Google Sheet. Open the Marketing Templates tab.\n0:13 Each row is one template. Add a title, the caption your team will copy, and type Yes to show it.\n0:21 For a picture or video, upload it to Google Drive. Click Share, choose Anyone with the link, then copy the link.\n0:29 Paste the link in column D. For more than one, put a straight line between the links.\n0:36 Refresh the portal. Your team can copy the caption, download the file, and press Play to watch the video.\n0:45 To hide a template, just change Yes to No. Need help? Message Ariel.'},{id:'answers',t:'Quick answers',page:'answers'}]],
     ['OLT for preparers',[{id:'olt-team',t:'How to use it',page:'oltteam'},{id:'olt',t:'Log in to OLT',out:'https://www.mytaxoffice.com/main/pro/PinnacleFinancialGroup_Login.php'}]],
     ['OLT for clients',[{id:'olt-client',t:'Help a client with the app',page:'oltclient'},{id:'ios',t:'iPhone app',out:'https://apps.apple.com/us/app/mytaxoffice/id830013854'},{id:'android',t:'Android app',out:'https://play.google.com/store/apps/details?id=com.mytaxoffice'},{id:'olt-web',t:'Client web login',out:'https://www.mytaxoffice.com/cp/home/cp_login.php'}]],
     ['Client links',[{id:'become',t:'Become a Client form (basic intake)',url:L+'form/xqFUFSutcMqe2VJlpqVB',live:1},{id:'intake',t:'Tax season intake form (full)',url:L+'form/QT9YHqyl4gyLGAWkDCoh',live:1},{id:'popup',t:'Website pop-up form',url:L+'form/TnH6bccRCNnf3LLCWLKl',live:1},book('book','Tax strategy consultation (first available)','nb2GYnfODs4HN8FcD3og')]],
@@ -316,7 +340,13 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
     x.a.setAttribute('aria-current','page');x.d.open=true;
     $('title').textContent=x.t;replay($('title'),'fp-title-in');
     $('copy').hidden=$('tab').hidden=!x.url;$('copy').textContent='Copy link';$('live').hidden=!x.live;
-    $('frame').hidden=true;$('frame').offsetWidth;$('frame').hidden=!!page; /* hide then show replays the fade */$('page').hidden=!page;
+    $('frame').hidden=true;$('frame').offsetWidth;$('frame').hidden=!!page; /* hide then show replays the fade */$('page').hidden=!page;$('watch').hidden=!!page;
+    $('tx').hidden=!(x.tx&&!page);$('txlist').replaceChildren();$('txfind').value='';
+    /* accepts "0:16 text" on one line, or YouTube's copied transcript with the time on its own line */
+    if(x.tx&&!page)x.tx.trim().split(/\n(?=\d+:\d\d)/).forEach(function(part){
+      var m=part.match(/^(\d+:\d\d(?::\d\d)?)\s+([\s\S]+)$/),li=el('li');if(!m)return;
+      li.dataset.s=m[1].split(':').reduce(function(a,n){return a*60+ +n},0);
+      li.appendChild(el('b',m[1]));li.appendChild(el('span',m[2].replace(/\s+/g,' ')));$('txlist').appendChild(li)});
     if(page){
       $('frame').src='about:blank'; /* stops a video when you leave it */
       $('in').replaceChildren(document.getElementById('fp-t-'+page).content.cloneNode(true));$('page').scrollTop=0;
@@ -335,8 +365,9 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
       if(page==='zoom')ZOOM.forEach(function(z){video('zoomlist',z,z.t,z.s)});
       if(page==='reels'){TOP10.forEach(function(r){video('top10',r,r.q,r.t)});REELS.forEach(function(r){video('more',r,r.t,'')})}
     }else{
-      var m=x.url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
-      $('frame').title=x.t;$('tab').href=x.url;$('frame').src=m?'https://drive.google.com/file/d/'+m[1]+'/preview':x.url;
+      var m=x.url.match(/drive\.google\.com\/file\/d\/([\w-]+)/),yt=ytId(x.url);
+      $('frame').title=x.t;$('tab').href=x.url;$('frame').src=yt?'https://www.youtube-nocookie.com/embed/'+yt+'?enablejsapi=1&rel=0&modestbranding=1&origin='+encodeURIComponent(location.origin):m?'https://drive.google.com/file/d/'+m[1]+'/preview':x.url;
+      $('tx').classList.toggle('yt',!!yt);if(yt&&x.tx)follow();
     }
     ['in','zoomlist','linklist','top10','more'].forEach(function(k){var b=$(k);if(b)[].forEach.call(b.children,function(c,i){c.style.setProperty('--i',Math.min(i,12))})});
     menu(false);
@@ -384,7 +415,8 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
       var r=el('div','','fp-tpl'),b=el('button','Copy text','fp-btn fp-cp');b.type='button';
       r.appendChild(el('h3',t[0]));
       /* column D: one or more picture links, separated by | (or new lines) */
-      var pics=String(t[2]||'').split(/[|\s]+/).map(pic).filter(Boolean);
+      /* also splits links pasted together with no space, and skips the same file pasted twice */
+      var seen={},pics=String(t[2]||'').split(/[|\s]+|(?=https:\/\/)/).map(pic).filter(function(p){return p&&!seen[p.show]&&(seen[p.show]=1)});
       if(pics.length){
         var row=el('div','','fp-pics'+(pics.length>1?' many':''));
         pics.forEach(function(p,n){
@@ -414,6 +446,24 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
   function copy(b,text,label){navigator.clipboard.writeText(text).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent=label},1500)},function(){b.textContent="Couldn't copy"})}
   $('menu').onclick=function(){menu(!root.classList.contains('open'))};
   $('copy').onclick=function(){copy(this,$('tab').href,'Copy link')};
+  $('txcopy').onclick=function(){copy(this,(items[location.hash.slice(1)]||{}).tx||'','Copy')};
+  /* YOUTUBE: the transcript follows the video and a click on a line jumps there. Drive can't do this: its player keeps the time to itself. */
+  function ytId(u){var m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);return m&&m[1]}
+  var player,tick;
+  function follow(){
+    clearInterval(tick);player=null;
+    if(!window.YT||!YT.Player){window.onYouTubeIframeAPIReady=follow;if(!follow.asked){follow.asked=1;var s=el('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}return}
+    player=new YT.Player($('frame'));
+    tick=setInterval(function(){
+      if($('tx').hidden){clearInterval(tick);return}
+      var t=player.getCurrentTime&&player.getCurrentTime(),now=null;if(t==null)return;
+      [].forEach.call($('txlist').children,function(li){if(+li.dataset.s<=t+.3)now=li});
+      if(now&&!now.classList.contains('now')){
+        [].forEach.call($('txlist').children,function(li){li.classList.remove('now')});now.classList.add('now');
+        var box=$('txlist');if(!$('txfind').value)box.scrollTo({top:now.offsetTop-box.offsetTop-box.clientHeight/3,behavior:'smooth'})}
+    },250)}
+  $('txlist').onclick=function(e){var li=e.target.closest('li');if(li&&player&&player.seekTo){player.seekTo(+li.dataset.s,true);player.playVideo()}};
+  $('txfind').oninput=function(){var q=this.value.trim().toLowerCase();[].forEach.call($('txlist').children,function(li){li.hidden=!!q&&li.textContent.toLowerCase().indexOf(q)<0})};
   $('nav').addEventListener('click',function(e){if(e.target.closest('a[aria-current]'))menu(false)});
   $('in').addEventListener('click',function(e){var c=e.target.closest('.fp-cl');if(c)copy(c,c.parentNode.querySelector('a').href,'Copy link');var b=e.target.closest('.fp-cp');if(b)copy(b,b.parentNode.querySelector('pre').textContent,'Copy text')});
   addEventListener('hashchange',show);show();
