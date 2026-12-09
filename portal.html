@@ -84,8 +84,17 @@ div.fp-row span span{display:block}
 div.fp-row a{color:var(--emerald);font-weight:600;display:inline-block;padding:11px 0}
 .fp .fp-gh{font:600 24px/1.2 var(--serif);margin:26px 0 8px}
 .fp-tour{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:16px;margin-bottom:26px}
-.fp-tour iframe{display:block;width:min(100%,calc((100svh - 100px)*9/16));aspect-ratio:9/16;border:0;border-radius:10px;background:#000;margin:0 auto}/* whole video fits on any screen, sideways phones too */
-.fp .fp-tour .fp-gh{margin-top:0}
+.fp-tour video{display:block;object-fit:contain;width:min(100%,calc((100svh - 100px)*9/16));aspect-ratio:9/16;border:0;border-radius:10px;background:#000;margin:0 auto}/* whole video fits on any screen, sideways phones too */
+.fp .fp-tour .fp-gh{margin-top:0;font-size:clamp(26px,3vw,34px);line-height:1.1}
+.fp-tour{position:relative;overflow:hidden}
+.fp-tour::after{content:"";position:absolute;right:-110px;top:-110px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(165,138,91,.45);outline:1px solid rgba(165,138,91,.22);outline-offset:24px;pointer-events:none}
+.fp-tour>video,.fp-tour>div{position:relative;z-index:1}/* ring stays behind */
+.fp-tour>div{padding:4px 8px 4px 0}
+.fp .fp-kick{font:600 12px Inter,Arial,sans-serif;letter-spacing:.22em;color:var(--gold);margin-bottom:10px}
+.fp-tour>div>p:not(.fp-kick){color:var(--muted);max-width:44ch}
+.fp .fp-tour ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.fp-in .fp-tour li{display:flex;gap:10px;align-items:center;margin:0;font-size:14px;font-weight:500}
+.fp-tour li b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--emerald);color:#fff;font-size:13px}
 @media (max-width:640px){.fp-tour{grid-template-columns:1fr;gap:14px}}
 .fp-in>.fp-gh:first-child,#fp-sched .fp-gh{margin-top:0}
 .fp-class{display:grid;grid-template-columns:120px 1fr auto;gap:4px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 18px;margin-bottom:8px}
@@ -270,8 +279,8 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
   var SHEET='https://script.google.com/macros/s/AKfycbyeGlib9vO0MVLkxg_7975FxzE15DoEuREo9Ehct5cbveEFx9ZNVsNrZpZOKjWcvQQevA/exec'; /* FTA Team Check-In Google Sheet */
   var W='https://myfortunetax.com/', L='https://links.myfortunetax.com/widget/';
 
-  /* PORTAL QUICK TOUR on the Welcome page: the YouTube (Unlisted) link. Leave '' to hide the card. */
-  var TOUR='https://youtube.com/shorts/nu5rT3wm_Gw';
+  /* PORTAL QUICK TOUR on the Welcome page: our own video file (no YouTube share button). Leave '' to hide the card. */
+  var TOUR=W+'portal-videos/portal-tour.mp4';
 
   /* ZOOM TRAININGS, NEWEST FIRST. Add a new one at the top.
      url = the Google Drive share link. Keep the Drive files shared with the team only, never "Anyone with the link". */
@@ -466,12 +475,16 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
       li.appendChild(el('b',m[1]));li.appendChild(el('span',m[2].replace(/\s+/g,' ')));$('txlist').appendChild(li)})}
   /* YOUTUBE: the transcript follows the video and a click on a line jumps there. Drive can't do this: its player keeps the time to itself. */
   function tour(){
-    var id=ytId(TOUR);if(!id)return;
-    var f=el('iframe'),d=el('div');
-    f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1';
-    f.title='FTA Team Portal quick tour';f.loading='lazy';f.allowFullscreen=true;
-    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-    d.append(el('h3','New here? Take the quick tour','fp-gh'),el('p','A 90-second look at every part of the portal: trainings, templates, OLT, client links and more.'));
+    if(!TOUR)return;
+    var f=el('video'),d=el('div');
+    f.src=TOUR;f.poster=TOUR.replace(/\.mp4$/,'-poster.jpg');f.controls=f.playsInline=true;f.preload='none';
+    f.setAttribute('controlsList','nodownload noremoteplayback');f.disablePictureInPicture=true;f.oncontextmenu=function(){return false};
+    f.setAttribute('aria-label','FTA Team Portal quick tour');
+    var ul=el('ul'),go=el('button','▶︎  Play the tour','fp-btn solid');
+    ['Start here','Marketing','Zoom trainings','Training videos','OLT','Client links','Preparer calendars','Resources & reels'].forEach(function(s,i){var li=el('li');li.append(el('b',String(i+1)),el('span',s));ul.appendChild(li)});
+    go.type='button';go.onclick=function(){f.play();f.focus()};
+    f.onplay=function(){go.textContent='Playing…'};f.onpause=f.onended=function(){go.textContent='▶︎  Play the tour'};
+    d.append(el('p','QUICK TOUR · 1 MIN 28 SEC','fp-kick'),el('h3','New here? Take the quick tour','fp-gh'),el('p','A quick look at every part of the portal, so you know where everything is.'),ul,go);
     $('tour').replaceChildren(f,d);$('tour').hidden=false;
   }
   function ytId(u){var m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);return m&&m[1]}
