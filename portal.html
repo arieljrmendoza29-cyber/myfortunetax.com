@@ -77,8 +77,11 @@ div.fp-row a{color:var(--emerald);font-weight:600;display:inline-block;padding:1
 .fp-class.next .fp-btn{border-color:#fff}
 .fp-tpl{border-top:1px solid var(--line);padding:18px 4px}
 .fp-tpl h3{font-size:16px;color:var(--emerald)}
-.fp-pic{display:block;width:100%;max-width:420px;height:auto;border-radius:10px;border:1px solid var(--line);margin-top:10px;background:#fff}
-.fp-tpl .fp-btn+.fp-btn{margin-left:8px}
+.fp-pics{display:flex;gap:12px;margin-top:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;overscroll-behavior-x:contain}
+.fp .fp-pics figure{margin:0;flex:0 0 auto;width:min(420px,100%);scroll-snap-align:start}
+.fp .fp-pics.many figure{width:min(260px,72%)}
+.fp .fp-picerr{font-size:14px;color:#5A430B;background:#FFF4D6;border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 8px}
+.fp-pics img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;margin-bottom:8px}
 .fp-tpl pre{white-space:pre-wrap;font:15px/1.55 Inter,Arial,sans-serif;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0}
 .fp-rules{border-top:1px solid var(--line);padding:18px 4px}
 .fp .fp-rules ul{padding-left:20px;margin-top:6px}
@@ -379,10 +382,17 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
     TPL.forEach(function(t){
       var r=el('div','','fp-tpl'),b=el('button','Copy text','fp-btn fp-cp');b.type='button';
       r.appendChild(el('h3',t[0]));
-      var img=pic(t[2]);
-      if(img){var i=el('img','','fp-pic');i.src=img.show;i.alt=t[0];i.loading='lazy';i.onerror=function(){i.remove()};r.appendChild(i)}
+      /* column D: one or more picture links, separated by | (or new lines) */
+      var pics=String(t[2]||'').split(/[|\s]+/).map(pic).filter(Boolean);
+      if(pics.length){
+        var row=el('div','','fp-pics'+(pics.length>1?' many':''));
+        pics.forEach(function(p,n){
+          var f=el('figure'),i=el('img');i.src=p.show;i.alt=t[0]+(pics.length>1?' (picture '+(n+1)+')':'');i.loading='lazy';
+          i.onerror=function(){f.replaceChild(el('p',"This picture can't show. In Google Drive, share it as “Anyone with the link.”",'fp-picerr'),i)};
+          var d=el('a',pics.length>1?'Download '+(n+1):'Download image','fp-btn');d.href=p.get;d.target='_blank';d.rel='noopener';
+          f.appendChild(i);f.appendChild(d);row.appendChild(f)});
+        r.appendChild(row)}
       r.appendChild(el('pre',t[1]));r.appendChild(b);
-      if(img){var d=el('a','Download image','fp-btn');d.href=img.get;d.target='_blank';d.rel='noopener';r.appendChild(d)}
       box.appendChild(r)});
   }
   /* Image link column: a Google Drive share link (the file set to "Anyone with the link") or any https picture link */
