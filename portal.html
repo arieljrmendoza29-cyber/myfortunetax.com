@@ -48,7 +48,7 @@ body:has(.fp){margin:0}
 .fp-tx-tools{display:flex;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line)}
 .fp-tx-tools input{flex:1;min-width:0;font:15px Inter,Arial,sans-serif;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px}
 .fp-tx ol{list-style:none;margin:0;padding:6px 0 20px;overflow-y:auto;overscroll-behavior:contain}
-.fp-tx li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 18px;line-height:1.55}
+.fp-tx li{display:grid;grid-template-columns:4.2em 1fr;gap:10px;padding:10px 18px;line-height:1.55}
 .fp-tx li b{color:var(--emerald);font-weight:600}
 .fp-tx.yt li{cursor:pointer}
 .fp-tx li.now{background:#EAF3EE;box-shadow:inset 4px 0 var(--emerald)}
@@ -268,15 +268,15 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
   /* ZOOM TRAININGS, NEWEST FIRST. Add a new one at the top.
      url = the Google Drive share link. Keep the Drive files shared with the team only, never "Anyone with the link". */
   var ZOOM=[
-    {id:'zoom-8',   t:'Training #8',         s:'Software Day 2: Schedule C Returns \u00b7 December 6, 2026 \u00b7 1 hr 40 min',  url:'https://youtu.be/FSLN4f7MFHY'},
-    {id:'zoom-7-2', t:'Training #7, Part 2', s:'Credits & Michigan Returns \u00b7 December 3, 2026 \u00b7 37 min',             url:'https://youtu.be/iCDiI35FQQ0'},
-    {id:'zoom-7',   t:'Training #7, Part 1', s:'Credits & Michigan Returns \u00b7 December 3, 2026 \u00b7 1 hr 12 min',        url:'https://youtu.be/KdWEZl-ZWKg'},
-    {id:'zoom-6',   t:'Training #6',         s:'Software Day 1: W-2 Returns \u00b7 November 29, 2026 \u00b7 1 hr 59 min',      url:'https://youtu.be/OGo8jRt-76g'},
-    {id:'zoom-5',   t:'Training #5',         s:'Self-Employment & Schedule C \u00b7 November 19, 2026 \u00b7 1 hr 20 min',     url:'https://youtu.be/OptHk7m3zbA'},
-    {id:'zoom-4',   t:'Training #4',         s:'Form 8867, W-2s & Client Intake \u00b7 November 15, 2026 \u00b7 1 hr 21 min',  url:'https://youtu.be/MYh3xZgBHxI'},
-    {id:'zoom-3',   t:'Training #3',         s:'Filing Statuses & Dependents \u00b7 November 12, 2026 \u00b7 1 hr 53 min',     url:'https://youtu.be/7LFytZi1cYs'},
-    {id:'zoom-2',   t:'Training #2',         s:'Orientation: IRS, PTIN & Due Diligence \u00b7 November 8, 2026 \u00b7 1 hr 28 min', url:'https://youtu.be/gJXLNJZ_JCo'},
-    {id:'zoom-1',   t:'Training #1',         s:'Kickoff \u00b7 November 5, 2026 \u00b7 43 min',                                url:'https://youtu.be/WqZgZUkJbAY'}
+    {id:'zoom-8',   t:'Training #8',         s:'Software Day 2: Schedule C Returns \u00b7 December 6, 2026 \u00b7 1 hr 40 min',  url:'https://youtu.be/FSLN4f7MFHY', txf:'zoom-8'},
+    {id:'zoom-7-2', t:'Training #7, Part 2', s:'Credits & Michigan Returns \u00b7 December 3, 2026 \u00b7 37 min',             url:'https://youtu.be/iCDiI35FQQ0', txf:'zoom-7-2'},
+    {id:'zoom-7',   t:'Training #7, Part 1', s:'Credits & Michigan Returns \u00b7 December 3, 2026 \u00b7 1 hr 12 min',        url:'https://youtu.be/KdWEZl-ZWKg', txf:'zoom-7'},
+    {id:'zoom-6',   t:'Training #6',         s:'Software Day 1: W-2 Returns \u00b7 November 29, 2026 \u00b7 1 hr 59 min',      url:'https://youtu.be/OGo8jRt-76g', txf:'zoom-6'},
+    {id:'zoom-5',   t:'Training #5',         s:'Self-Employment & Schedule C \u00b7 November 19, 2026 \u00b7 1 hr 20 min',     url:'https://youtu.be/OptHk7m3zbA', txf:'zoom-5'},
+    {id:'zoom-4',   t:'Training #4',         s:'Form 8867, W-2s & Client Intake \u00b7 November 15, 2026 \u00b7 1 hr 21 min',  url:'https://youtu.be/MYh3xZgBHxI', txf:'zoom-4'},
+    {id:'zoom-3',   t:'Training #3',         s:'Filing Statuses & Dependents \u00b7 November 12, 2026 \u00b7 1 hr 53 min',     url:'https://youtu.be/7LFytZi1cYs', txf:'zoom-3'},
+    {id:'zoom-2',   t:'Training #2',         s:'Orientation: IRS, PTIN & Due Diligence \u00b7 November 8, 2026 \u00b7 1 hr 28 min', url:'https://youtu.be/gJXLNJZ_JCo', txf:'zoom-2'},
+    {id:'zoom-1',   t:'Training #1',         s:'Kickoff \u00b7 November 5, 2026 \u00b7 43 min',                                url:'https://youtu.be/WqZgZUkJbAY', txf:'zoom-1'}
   ];
 
   /* REELS. q = the client's question, made = the video is finished, url = its Google Drive, Instagram or Facebook link */
@@ -341,12 +341,14 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
     $('title').textContent=x.t;replay($('title'),'fp-title-in');
     $('copy').hidden=$('tab').hidden=!x.url||!!ytId(x.url); /* YouTube links stay hidden: team only */$('copy').textContent='Copy link';$('live').hidden=!x.live;
     $('frame').hidden=true;$('frame').offsetWidth;$('frame').hidden=!!page; /* hide then show replays the fade */$('page').hidden=!page;$('watch').hidden=!!page;
-    $('tx').hidden=!(x.tx&&!page);$('txlist').replaceChildren();$('txfind').value='';
-    /* accepts "0:16 text" on one line, or YouTube's copied transcript with the time on its own line */
-    if(x.tx&&!page)x.tx.trim().split(/\n(?=\d+:\d\d)/).forEach(function(part){
-      var m=part.match(/^(\d+:\d\d(?::\d\d)?)\s+([\s\S]+)$/),li=el('li');if(!m)return;
-      li.dataset.s=m[1].split(':').reduce(function(a,n){return a*60+ +n},0);
-      li.appendChild(el('b',m[1]));li.appendChild(el('span',m[2].replace(/\s+/g,' ')));$('txlist').appendChild(li)});
+    $('tx').hidden=!((x.tx||x.txf)&&!page);$('txlist').replaceChildren();$('txfind').value='';
+    /* txf = a long transcript kept in its own file on myfortunetax.com, loaded only when that video opens */
+    if(!page&&x.tx)drawTx(x.tx);
+    else if(!page&&x.txf){
+      $('txlist').appendChild(el('li','Loading the transcript...'));
+      fetch('https://myfortunetax.com/portal-transcripts/'+x.txf+'.txt').then(function(r){if(!r.ok)throw r;return r.text()})
+        .then(function(t){x.tx=t;if(location.hash.slice(1)===x.id)drawTx(t)})
+        .catch(function(){if(location.hash.slice(1)===x.id)$('txlist').replaceChildren(el('li',"The transcript is coming soon."))})}
     if(page){
       $('frame').src='about:blank'; /* stops a video when you leave it */
       $('in').replaceChildren(document.getElementById('fp-t-'+page).content.cloneNode(true));$('page').scrollTop=0;
@@ -367,7 +369,7 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
     }else{
       var m=x.url.match(/drive\.google\.com\/file\/d\/([\w-]+)/),yt=ytId(x.url);
       $('frame').title=x.t;$('tab').href=x.url;$('frame').src=yt?'https://www.youtube-nocookie.com/embed/'+yt+'?enablejsapi=1&rel=0&modestbranding=1&origin='+encodeURIComponent(location.origin):m?'https://drive.google.com/file/d/'+m[1]+'/preview':x.url;
-      $('tx').classList.toggle('yt',!!yt);if(yt&&x.tx)follow();
+      $('tx').classList.toggle('yt',!!yt);if(yt&&(x.tx||x.txf))follow();
     }
     ['in','zoomlist','linklist','top10','more'].forEach(function(k){var b=$(k);if(b)[].forEach.call(b.children,function(c,i){c.style.setProperty('--i',Math.min(i,12))})});
     menu(false);
@@ -447,6 +449,13 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
   $('menu').onclick=function(){menu(!root.classList.contains('open'))};
   $('copy').onclick=function(){copy(this,$('tab').href,'Copy link')};
   $('txcopy').onclick=function(){copy(this,(items[location.hash.slice(1)]||{}).tx||'','Copy')};
+  /* accepts "0:16 text" on one line, or YouTube's copied transcript with the time on its own line */
+  function drawTx(tx){
+    $('txlist').replaceChildren();
+    tx.trim().split(/\n(?=\d+:\d\d)/).forEach(function(part){
+      var m=part.match(/^(\d+:\d\d(?::\d\d)?)\s+([\s\S]+)$/),li=el('li');if(!m)return;
+      li.dataset.s=m[1].split(':').reduce(function(a,n){return a*60+ +n},0);
+      li.appendChild(el('b',m[1]));li.appendChild(el('span',m[2].replace(/\s+/g,' ')));$('txlist').appendChild(li)})}
   /* YOUTUBE: the transcript follows the video and a click on a line jumps there. Drive can't do this: its player keeps the time to itself. */
   function ytId(u){var m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);return m&&m[1]}
   var player,tick;
