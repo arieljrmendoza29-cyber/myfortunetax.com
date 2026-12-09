@@ -83,6 +83,10 @@ div.fp-row span span{display:block}
 .fp pre{overflow-wrap:anywhere}
 div.fp-row a{color:var(--emerald);font-weight:600;display:inline-block;padding:11px 0}
 .fp .fp-gh{font:600 24px/1.2 var(--serif);margin:26px 0 8px}
+.fp-tour{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:16px;margin-bottom:26px}
+.fp-tour iframe{display:block;width:min(100%,calc((100svh - 100px)*9/16));aspect-ratio:9/16;border:0;border-radius:10px;background:#000;margin:0 auto}/* whole video fits on any screen, sideways phones too */
+.fp .fp-tour .fp-gh{margin-top:0}
+@media (max-width:640px){.fp-tour{grid-template-columns:1fr;gap:14px}}
 .fp-in>.fp-gh:first-child,#fp-sched .fp-gh{margin-top:0}
 .fp-class{display:grid;grid-template-columns:120px 1fr auto;gap:4px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 18px;margin-bottom:8px}
 .fp-class>b{color:var(--emerald)}
@@ -170,6 +174,7 @@ div.fp-row a{color:var(--emerald);font-weight:600;display:inline-block;padding:1
 <template id="fp-t-home">
   <h2>Everything for the season, in one place.</h2>
   <p>Choose a title from the menu and it opens here. Bookmark this page so you can come back when a client asks you something.</p>
+  <section class="fp-tour" id="fp-tour" hidden></section>
   <section id="fp-sched"></section>
   <h3 class="fp-gh">Trainings and tools</h3>
   <a class="fp-row" href="#zoom"><span><b>FTA Team Zoom Trainings</b><span>Every recorded training, newest first</span></span><span class="fp-go">Open</span></a>
@@ -264,6 +269,9 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
 (function(){
   var SHEET='https://script.google.com/macros/s/AKfycbyeGlib9vO0MVLkxg_7975FxzE15DoEuREo9Ehct5cbveEFx9ZNVsNrZpZOKjWcvQQevA/exec'; /* FTA Team Check-In Google Sheet */
   var W='https://myfortunetax.com/', L='https://links.myfortunetax.com/widget/';
+
+  /* PORTAL QUICK TOUR on the Welcome page: the YouTube (Unlisted) link. Leave '' to hide the card. */
+  var TOUR='https://youtube.com/shorts/nu5rT3wm_Gw';
 
   /* ZOOM TRAININGS, NEWEST FIRST. Add a new one at the top.
      url = the Google Drive share link. Keep the Drive files shared with the team only, never "Anyone with the link". */
@@ -362,7 +370,7 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
           if(y.out){a.href=u;a.target='_blank';a.rel='noopener'}else a.href='#'+y.id;
           b.type='button';b.setAttribute('aria-label','Copy link: '+y.t);b.onclick=function(){copy(b,u,'Copy link')};
           r.appendChild(a);r.appendChild(b);$('linklist').appendChild(r)})});
-      if(page==='home')sched();
+      if(page==='home'){tour();sched()}
       if(page==='templates')tpls();
       if(page==='zoom')ZOOM.forEach(function(z){video('zoomlist',z,z.t,z.s)});
       if(page==='reels'){TOP10.forEach(function(r){video('top10',r,r.q,r.t)});REELS.forEach(function(r){video('more',r,r.t,'')})}
@@ -457,6 +465,15 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
       li.dataset.s=m[1].split(':').reduce(function(a,n){return a*60+ +n},0);
       li.appendChild(el('b',m[1]));li.appendChild(el('span',m[2].replace(/\s+/g,' ')));$('txlist').appendChild(li)})}
   /* YOUTUBE: the transcript follows the video and a click on a line jumps there. Drive can't do this: its player keeps the time to itself. */
+  function tour(){
+    var id=ytId(TOUR);if(!id)return;
+    var f=el('iframe'),d=el('div');
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1';
+    f.title='FTA Team Portal quick tour';f.loading='lazy';f.allowFullscreen=true;
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    d.append(el('h3','New here? Take the quick tour','fp-gh'),el('p','A 90-second look at every part of the portal: trainings, templates, OLT, client links and more.'));
+    $('tour').replaceChildren(f,d);$('tour').hidden=false;
+  }
   function ytId(u){var m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);return m&&m[1]}
   var player,tick;
   function follow(){
