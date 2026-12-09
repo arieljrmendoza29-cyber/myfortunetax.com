@@ -81,6 +81,7 @@ div.fp-row a{color:var(--emerald);font-weight:600;display:inline-block;padding:1
 .fp .fp-pics figure{margin:0;flex:0 0 auto;width:min(420px,100%);scroll-snap-align:start}
 .fp .fp-pics.many figure{width:min(260px,72%)}
 .fp .fp-picerr{font-size:14px;color:#5A430B;background:#FFF4D6;border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 8px}
+.fp-pics iframe,.fp-pics video{display:block;width:100%;aspect-ratio:4/5;border:1px solid var(--line);border-radius:10px;background:#000;margin-bottom:8px}
 .fp-pics img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;margin-bottom:8px}
 .fp-tpl pre{white-space:pre-wrap;font:15px/1.55 Inter,Arial,sans-serif;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0}
 .fp-rules{border-top:1px solid var(--line);padding:18px 4px}
@@ -387,9 +388,13 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
       if(pics.length){
         var row=el('div','','fp-pics'+(pics.length>1?' many':''));
         pics.forEach(function(p,n){
-          var f=el('figure'),i=el('img');i.src=p.show;i.alt=t[0]+(pics.length>1?' (picture '+(n+1)+')':'');i.loading='lazy';
-          i.onerror=function(){f.replaceChild(el('p',"This picture can't show. In Google Drive, share it as “Anyone with the link.”",'fp-picerr'),i)};
-          var d=el('a',pics.length>1?'Download '+(n+1):'Download image','fp-btn');d.href=p.get;d.target='_blank';d.rel='noopener';
+          var f=el('figure'),label=t[0]+(pics.length>1?' ('+(n+1)+')':''),i;
+          /* Drive files show in Google's viewer: pictures appear, videos wait for Play and stop at the end (no autoplay, no loop) */
+          if(p.drive){i=el('iframe');i.src=p.show;i.title=label;i.loading='lazy';i.allow='fullscreen';i.allowFullscreen=true}
+          else if(p.video){i=el('video');i.src=p.show;i.controls=true;i.preload='metadata';i.playsInline=true;i.setAttribute('aria-label',label)}
+          else{i=el('img');i.src=p.show;i.alt=label;i.loading='lazy';
+            i.onerror=function(){f.replaceChild(el('p',"This picture can't show. In Google Drive, share it as “Anyone with the link.”",'fp-picerr'),i)}}
+          var d=el('a',pics.length>1?'Download '+(n+1):'Download','fp-btn');d.href=p.get;d.target='_blank';d.rel='noopener';
           f.appendChild(i);f.appendChild(d);row.appendChild(f)});
         r.appendChild(row)}
       r.appendChild(el('pre',t[1]));r.appendChild(b);
@@ -399,7 +404,7 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
   function pic(u){
     u=String(u||'').trim();if(u.indexOf('https://')!==0)return null;
     var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]+)/);
-    return m?{show:'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1200',get:'https://drive.google.com/uc?export=download&id='+m[1]}:{show:u,get:u};
+    return m?{drive:1,show:'https://drive.google.com/file/d/'+m[1]+'/preview',get:'https://drive.google.com/uc?export=download&id='+m[1]}:{video:/\.(mp4|mov|webm|m4v)(\?|#|$)/i.test(u),show:u,get:u};
   }
   function video(box,v,title,sub){
     var r=el(v.url?'a':'div','','fp-row fp-v'),s=el('span');if(v.url)r.href='#'+v.id;
