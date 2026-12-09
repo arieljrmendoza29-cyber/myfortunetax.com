@@ -54,7 +54,7 @@ body:has(.fp){margin:0}
 .fp-tx li.now{background:#EAF3EE;box-shadow:inset 4px 0 var(--emerald)}
 @media (hover:hover){.fp-tx.yt li:not(.now):hover{background:#F6F1E4}}
 @media (prefers-reduced-motion:no-preference){.fp-tx li{transition:background-color .3s}}
-@media (max-width:820px),(max-height:500px){.fp-watch{flex-direction:column}.fp-watch:has(.fp-tx:not([hidden])) .fp-frame{flex:0 0 auto;aspect-ratio:16/9;height:auto}/* video shape only beside a transcript; forms and pages keep full height */.fp-tx{flex:1;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:820px),(max-height:500px){.fp-watch{flex-direction:column}.fp-watch:has(.fp-tx:not([hidden])) .fp-frame{flex:0 0 auto;aspect-ratio:16/9;height:auto;max-height:calc(100svh - 130px)}/* sideways phones: video fits, transcript stays in view *//* video shape only beside a transcript; forms and pages keep full height */.fp-tx{flex:1;border-left:0;border-top:1px solid var(--line)}}
 .fp-page{flex:1;overflow-y:auto;overscroll-behavior:contain}
 .fp-in{max-width:980px;padding:clamp(20px,3vw,36px) clamp(20px,4vw,48px) 48px}
 /* banner on top of each portal page: logo, title, short text */
@@ -287,7 +287,7 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
   var ZOOM=[
     {id:'zoom-8',   t:'Training #8',         s:'Software Day 2: Schedule C Returns \u00b7 December 6, 2026 \u00b7 1 hr 40 min',  url:'https://youtu.be/FSLN4f7MFHY', txf:'zoom-8'},
     {id:'zoom-7-2', t:'Training #7, Part 2', s:'Credits & Michigan Returns \u00b7 December 3, 2026 \u00b7 37 min',             url:'https://youtu.be/iCDiI35FQQ0', txf:'zoom-7-2'},
-    {id:'zoom-7',   t:'Training #7, Part 1', s:'Credits & Michigan Returns \u00b7 December 3, 2026 \u00b7 1 hr 12 min',        url:'https://youtu.be/KdWEZl-ZWKg', txf:'zoom-7'},
+    {id:'zoom-7',   t:'Training #7, Part 1', s:'Credits & Michigan Returns \u00b7 December 3, 2026 \u00b7 1 hr 12 min',        url:'https://drive.google.com/file/d/1CYe4_bqo9MLaFu919v3Ytf1JB9CnCKxt/view', txf:'zoom-7'}, /* Google Drive while YouTube reviews it (removed Dec 10, appeal pending). YouTube link: https://youtu.be/KdWEZl-ZWKg */
     {id:'zoom-6',   t:'Training #6',         s:'Software Day 1: W-2 Returns \u00b7 November 29, 2026 \u00b7 1 hr 59 min',      url:'https://youtu.be/OGo8jRt-76g', txf:'zoom-6'},
     {id:'zoom-5',   t:'Training #5',         s:'Self-Employment & Schedule C \u00b7 November 19, 2026 \u00b7 1 hr 20 min',     url:'https://youtu.be/OptHk7m3zbA', txf:'zoom-5'},
     {id:'zoom-4',   t:'Training #4',         s:'Form 8867, W-2s & Client Intake \u00b7 November 15, 2026 \u00b7 1 hr 21 min',  url:'https://youtu.be/MYh3xZgBHxI', txf:'zoom-4'},
@@ -356,7 +356,7 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
     Object.keys(items).forEach(function(k){items[k].a.removeAttribute('aria-current')});
     x.a.setAttribute('aria-current','page');x.d.open=true;
     $('title').textContent=x.t;replay($('title'),'fp-title-in');
-    $('copy').hidden=$('tab').hidden=!x.url||!!ytId(x.url); /* YouTube links stay hidden: team only */$('copy').textContent='Copy link';$('live').hidden=!x.live;
+    $('copy').hidden=$('tab').hidden=!x.url||!!ytId(x.url)||/drive.google.com/.test(x.url); /* video links (YouTube, Drive) stay hidden: team only */$('copy').textContent='Copy link';$('live').hidden=!x.live;
     $('frame').hidden=true;$('frame').offsetWidth;$('frame').hidden=!!page; /* hide then show replays the fade */$('page').hidden=!page;$('watch').hidden=!!page;
     $('tx').hidden=!((x.tx||x.txf)&&!page);$('txlist').replaceChildren();$('txfind').value='';
     /* txf = a long transcript kept in its own file on myfortunetax.com, loaded only when that video opens */
@@ -375,7 +375,7 @@ Questions? I'm a preparer with Fortune Tax Advisors. myfortunetax.com</pre><butt
         var list=g[1].filter(function(y){return y.url||y.out});if(!list.length)return;
         $('linklist').appendChild(el('h3',g[0],'fp-gh'));
         list.forEach(function(y){
-          var u=ytId(y.url)?location.href.split('#')[0]+'#'+y.id:y.url||y.out,r=el('div','','fp-row'),a=el('a',y.t),b=el('button','Copy link','fp-btn');
+          var u=ytId(y.url)||/drive.google.com/.test(y.url)?location.href.split('#')[0]+'#'+y.id:y.url||y.out,r=el('div','','fp-row'),a=el('a',y.t),b=el('button','Copy link','fp-btn');
           if(y.out){a.href=u;a.target='_blank';a.rel='noopener'}else a.href='#'+y.id;
           b.type='button';b.setAttribute('aria-label','Copy link: '+y.t);b.onclick=function(){copy(b,u,'Copy link')};
           r.appendChild(a);r.appendChild(b);$('linklist').appendChild(r)})});
