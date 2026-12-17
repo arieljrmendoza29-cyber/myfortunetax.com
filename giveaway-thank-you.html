@@ -606,7 +606,27 @@
 .gty-steps{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion: reduce){.gty-conf{display:none}.gty-card{animation:none;opacity:1}}
+
+/* intro video: plays once over the page, then fades away */
+.gty-vid{display:none}
+.gty-intro .gty-vid{display:flex;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#0d5a3c 0%,#003D27 55%,#050505 100%);transition:opacity .7s ease}
+.gty-vid.gty-out{opacity:0;pointer-events:none}
+.gty-vid video{height:100%;max-height:100vh;width:auto;max-width:100%;aspect-ratio:9/16;object-fit:cover;background:#003D27 url("https://myfortunetax.com/video/giveaway-piggy-dream-poster.webp") center/cover no-repeat}
+@media (max-aspect-ratio:3/4){.gty-vid video{width:100%;height:100%;max-width:none}}
+.gty-skip{position:absolute;right:16px;bottom:22px;z-index:2;padding:10px 18px;border:1px solid #EACD91;border-radius:999px;background:rgba(0,30,20,.7);color:#EACD91;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer;letter-spacing:.05em}
+.gty-skip:hover{background:#EACD91;color:#003D27}
 </style>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData))document.documentElement.classList.add('gty-intro')}catch(e){}</script>
+<div class="gty-vid" id="gtyVid" aria-label="Celebration video"><video id="gtyVidEl" muted playsinline autoplay preload="auto" poster="https://myfortunetax.com/video/giveaway-piggy-dream-poster.webp"><source src="https://myfortunetax.com/video/giveaway-piggy-dream.mp4" type="video/mp4"></video><button type="button" class="gty-skip keep-border" id="gtySkip">Skip</button></div>
+<script>(function(){var d=document.documentElement,w=document.getElementById("gtyVid"),v=document.getElementById("gtyVidEl"),s=document.getElementById("gtySkip");if(!w||!v)return;
+if(!d.classList.contains("gty-intro")){v.removeAttribute("autoplay");v.preload="none";return}
+document.body.style.overflow="hidden";var done=false;
+function end(){if(done)return;done=true;w.classList.add("gty-out");document.body.style.overflow="";try{v.pause()}catch(e){}setTimeout(function(){d.classList.remove("gty-intro");w.remove()},750)}
+v.addEventListener("ended",end);v.addEventListener("error",end,true);s.addEventListener("click",end);
+var p=v.play();if(p&&p.catch)p.catch(end);
+/* weak signal or blocked autoplay: show the page instead of a stuck screen */
+var started=false;v.addEventListener("playing",function(){started=true});setTimeout(function(){if(!started)end()},4000);
+setTimeout(end,16000)})();</script>
 <section class="gty-hero" aria-labelledby="gty-h">
 <button type="button" class="gty-music" id="gtyMusicBtn" aria-pressed="false" aria-label="Play music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span>Play music</span></button>
 <audio id="gtyMusic" src="https://files.leadconnectorhq.com/file/6b231c346d7ec56cae2e62d0/giveaway-music-jazz-happy.mp3" loop preload="none"></audio>
