@@ -236,6 +236,81 @@ html.js .ftx .bento.in .pt{animation:btfly 1.3s var(--ease-b) both;animation-del
   <span>Accuracy</span><span>Integrity</span><span>Education</span><span>Growth</span><span>Where Strategy Builds Wealth</span>
 </div></div>
 
+<!-- GIVEAWAY BANNER: until Jan 1 it is a teaser ("Opens January 2", no Enter button); Jan 2 - Apr 19, 2027 (Eastern) it is open with Enter free; from Apr 20 it hides itself. Preview: add ?giveaway-preview (open) or ?giveaway-preview=soon (teaser) to the address. -->
+<section class="giv" id="giveaway-banner" aria-labelledby="giv-h" hidden>
+<style>
+.ftx .giv{position:relative;overflow:hidden;isolation:isolate;background:#03140D;color:#fff;padding:clamp(44px,6vw,72px) 0;border-top:1px solid rgba(234,205,145,.35);border-bottom:1px solid rgba(234,205,145,.35)}
+/* blurred, faded prize image behind the section */
+.ftx .giv-bg{position:absolute;inset:-40px;z-index:-2;background:url("https://files.leadconnectorhq.com/file/6b230f045420d791db76c2ac/giveaway-prizes-bg-celebration.webp") center 60%/cover no-repeat;filter:blur(14px) saturate(1.1);opacity:.7;transform:scale(1.06)}
+.ftx .giv::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,20,13,.86) 0%,rgba(3,20,13,.62) 45%,rgba(3,20,13,.35) 100%)}
+/* continuous confetti */
+.ftx .giv-conf{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ftx .giv-conf i{position:absolute;top:-24px;left:var(--x);width:var(--w,8px);height:var(--h,14px);background:var(--c,#EACD91);border-radius:2px;opacity:.85;animation:givFall var(--d,9s) linear var(--t,0s) infinite}
+@keyframes givFall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(var(--s,30px),55vh,0) rotate(360deg)}100%{transform:translate3d(0,110vh,0) rotate(720deg)}}
+/* floating balloons */
+.ftx .giv-ball{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ftx .giv-ball b{position:absolute;bottom:-150px;left:var(--x);width:46px;height:56px;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;opacity:.85;animation:givRise var(--d) ease-in-out var(--t) infinite;transform-origin:50% 100%}
+.ftx .giv-ball b.g{background:radial-gradient(circle at 32% 28%,#FFF3CF 0 6%,#EACD91 18%,#B8892F 62%,#7A5A1C 100%)}
+.ftx .giv-ball b.e{background:radial-gradient(circle at 32% 28%,#BFF2D6 0 6%,#22A06A 20%,#0B6B43 62%,#043A24 100%)}
+.ftx .giv-ball b::before{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:7px;margin-left:-4px;background:inherit;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.ftx .giv-ball b::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:70px;background:linear-gradient(rgba(234,205,145,.7),rgba(234,205,145,0))}
+@keyframes givRise{0%{transform:translate3d(0,0,0) rotate(-4deg) scale(var(--sc))}50%{transform:translate3d(24px,-60vh,0) rotate(4deg) scale(var(--sc))}100%{transform:translate3d(-10px,-130vh,0) rotate(-3deg) scale(var(--sc))}}
+.ftx .giv-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,4vw,56px);align-items:center}
+.ftx .giv .eyebrow{color:var(--gold2)!important}
+.ftx .giv h2{color:#fff!important;font-size:clamp(34px,4.2vw,52px)}
+.ftx .giv h2 em{font-style:italic;color:var(--gold2)}
+.ftx .giv-sub{margin:14px 0 0;color:#E4D9C2;font-size:17px}
+.ftx .giv-cards{display:flex;gap:10px;margin:24px 0}
+.ftx .giv-card{position:relative;overflow:hidden;flex:1 1 0;min-width:0;border:1px solid rgba(234,205,145,.5);border-radius:10px;padding:12px 10px;background:rgba(0,0,0,.35);text-align:center}
+.ftx .giv-card::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(234,205,145,.28),transparent);transform:skewX(-18deg);animation:givShine 6s ease-in-out infinite;pointer-events:none}
+.ftx .giv-card:nth-child(2)::after{animation-delay:.6s}.ftx .giv-card:nth-child(3)::after{animation-delay:1.2s}
+@keyframes givShine{0%,60%{left:-60%}85%,100%{left:120%}}
+.ftx .giv.in .giv-card{transition:opacity .7s ease,transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.ftx .giv.in .giv-card:hover{transform:translateY(-5px);border-color:#EACD91;box-shadow:0 12px 28px rgba(0,0,0,.4),0 0 18px rgba(234,205,145,.25);transition-delay:0s}
+.ftx .giv-card small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E4D9C2}
+.ftx .giv-card strong{display:block;font:600 26px/1.1 var(--serif);color:var(--gold2);margin:4px 0}
+.ftx .giv-card span{display:block;font-size:13px;line-height:1.35;color:#fff}
+.ftx .giv-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ftx .giv-btns .btn-line{color:#fff!important}
+.ftx .giv-fine{margin:16px 0 0;font-size:12.5px;line-height:1.55;color:#CFC6B3}
+.ftx .giv-fine a{color:var(--gold2)!important}
+.ftx .giv-pic{margin:0;border-radius:14px;overflow:hidden;border:1px solid rgba(234,205,145,.55);box-shadow:0 24px 60px rgba(0,0,0,.45);aspect-ratio:16/10}
+.ftx .giv-pic img{display:block;width:100%;height:100%;object-fit:cover}
+/* entrance animation: parts slide up one after another when the section scrolls into view */
+.ftx .giv .ga{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*110ms)}
+.ftx .giv .giv-pic.ga{transform:translateY(22px) scale(.97)}
+.ftx .giv.in .ga{opacity:1;transform:none}
+.ftx .giv.in .giv-pic img{animation:givZoom 14s ease-in-out infinite alternate}
+@keyframes givZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media (max-width:860px){.ftx .giv-bg{background-image:url("https://files.leadconnectorhq.com/file/6b2316f818af561da11f30ce/giveaway-prizes-bg-phone.webp");background-position:center bottom}.ftx .giv-ball b{width:36px;height:44px}.ftx .giv-grid{grid-template-columns:1fr}.ftx .giv-pic{order:-1;aspect-ratio:16/9}.ftx .giv::before{background:linear-gradient(180deg,rgba(3,20,13,.55) 0%,rgba(3,20,13,.72) 55%,rgba(3,20,13,.55) 100%)}}
+@media (max-width:480px){.ftx .giv-cards{gap:6px}.ftx .giv-card{padding:10px 4px}.ftx .giv-card strong{font-size:21px}.ftx .giv-card span{font-size:11.5px}.ftx .giv-btns .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.ftx .giv-conf,.ftx .giv-ball{display:none}.ftx .giv-card::after{animation:none;display:none}.ftx .giv .ga{opacity:1;transform:none;transition:none}.ftx .giv.in .giv-pic img{animation:none}}
+</style>
+<div class="giv-bg" aria-hidden="true"></div>
+<div class="giv-conf" aria-hidden="true">
+  <i style="--x:1.3%;--d:14.2s;--t:-4.5s;--s:-40px;--c:#EACD91"></i><i style="--x:2.2%;--d:13.1s;--t:-2.9s;--s:-17px;--c:#0E7A4E;--w:6px;--h:12px"></i><i style="--x:5.2%;--d:9.7s;--t:-9.3s;--s:34px;--c:#F5E3B5;--w:7px;--h:7px"></i><i style="--x:7.2%;--d:11.2s;--t:-4.5s;--s:-5px;--c:#C9A86A;--w:6px;--h:12px"></i><i style="--x:8.0%;--d:11.7s;--t:-3.9s;--s:31px;--c:#1F9A63"></i><i style="--x:9.1%;--d:13.2s;--t:-0.6s;--s:-18px;--c:#EACD91;--w:7px;--h:7px"></i><i style="--x:11.6%;--d:11.3s;--t:-8.9s;--s:15px;--c:#0E7A4E"></i><i style="--x:13.9%;--d:10.0s;--t:-12.6s;--s:-46px;--c:#F5E3B5;--w:6px;--h:12px"></i><i style="--x:14.4%;--d:10.3s;--t:-13.0s;--s:-42px;--c:#C9A86A;--w:7px;--h:7px"></i><i style="--x:17.6%;--d:12.1s;--t:-12.8s;--s:-13px;--c:#1F9A63;--w:6px;--h:12px"></i><i style="--x:19.3%;--d:13.3s;--t:-9.0s;--s:17px;--c:#EACD91"></i><i style="--x:20.2%;--d:14.1s;--t:-11.5s;--s:32px;--c:#0E7A4E;--w:7px;--h:7px"></i><i style="--x:22.6%;--d:10.8s;--t:-11.2s;--s:-22px;--c:#F5E3B5"></i><i style="--x:23.5%;--d:11.0s;--t:-3.3s;--s:-12px;--c:#C9A86A;--w:6px;--h:12px"></i><i style="--x:25.9%;--d:14.1s;--t:-6.2s;--s:-32px;--c:#1F9A63;--w:7px;--h:7px"></i><i style="--x:28.1%;--d:12.7s;--t:-13.9s;--s:-47px;--c:#EACD91;--w:6px;--h:12px"></i><i style="--x:29.9%;--d:8.4s;--t:-5.4s;--s:33px;--c:#0E7A4E"></i><i style="--x:30.9%;--d:7.5s;--t:-6.9s;--s:34px;--c:#F5E3B5;--w:7px;--h:7px"></i><i style="--x:33.2%;--d:7.3s;--t:-1.2s;--s:-19px;--c:#C9A86A"></i><i style="--x:35.8%;--d:10.9s;--t:-10.2s;--s:18px;--c:#1F9A63;--w:6px;--h:12px"></i><i style="--x:36.5%;--d:7.8s;--t:-8.8s;--s:-4px;--c:#EACD91;--w:7px;--h:7px"></i><i style="--x:39.4%;--d:7.8s;--t:-12.8s;--s:27px;--c:#0E7A4E;--w:6px;--h:12px"></i><i style="--x:40.4%;--d:7.7s;--t:-12.8s;--s:11px;--c:#F5E3B5"></i><i style="--x:42.1%;--d:12.2s;--t:-6.7s;--s:21px;--c:#C9A86A;--w:7px;--h:7px"></i><i style="--x:43.9%;--d:11.5s;--t:-14.0s;--s:-42px;--c:#1F9A63"></i><i style="--x:45.2%;--d:12.2s;--t:-8.2s;--s:-22px;--c:#EACD91;--w:6px;--h:12px"></i><i style="--x:46.9%;--d:10.1s;--t:-10.8s;--s:-25px;--c:#0E7A4E;--w:7px;--h:7px"></i><i style="--x:48.1%;--d:7.8s;--t:-14.5s;--s:41px;--c:#F5E3B5;--w:6px;--h:12px"></i><i style="--x:51.5%;--d:13.8s;--t:-6.3s;--s:-14px;--c:#C9A86A"></i><i style="--x:52.2%;--d:14.8s;--t:-1.0s;--s:26px;--c:#1F9A63;--w:7px;--h:7px"></i><i style="--x:53.4%;--d:10.1s;--t:-9.5s;--s:43px;--c:#EACD91"></i><i style="--x:56.6%;--d:9.7s;--t:-2.2s;--s:1px;--c:#0E7A4E;--w:6px;--h:12px"></i><i style="--x:57.5%;--d:7.7s;--t:-2.3s;--s:40px;--c:#F5E3B5;--w:7px;--h:7px"></i><i style="--x:59.1%;--d:7.6s;--t:-9.0s;--s:30px;--c:#C9A86A;--w:6px;--h:12px"></i><i style="--x:61.9%;--d:13.3s;--t:-5.9s;--s:-10px;--c:#1F9A63"></i><i style="--x:64.1%;--d:10.1s;--t:-9.7s;--s:-16px;--c:#EACD91;--w:7px;--h:7px"></i><i style="--x:64.4%;--d:13.7s;--t:-7.9s;--s:-32px;--c:#0E7A4E"></i><i style="--x:66.6%;--d:14.0s;--t:-12.4s;--s:20px;--c:#F5E3B5;--w:6px;--h:12px"></i><i style="--x:69.3%;--d:11.2s;--t:-3.2s;--s:24px;--c:#C9A86A;--w:7px;--h:7px"></i><i style="--x:70.8%;--d:9.7s;--t:-1.2s;--s:25px;--c:#1F9A63;--w:6px;--h:12px"></i><i style="--x:72.2%;--d:9.0s;--t:-1.7s;--s:-42px;--c:#EACD91"></i><i style="--x:74.3%;--d:8.5s;--t:-7.9s;--s:26px;--c:#0E7A4E;--w:7px;--h:7px"></i><i style="--x:75.6%;--d:9.0s;--t:-14.0s;--s:-32px;--c:#F5E3B5"></i><i style="--x:77.9%;--d:11.8s;--t:-13.7s;--s:-31px;--c:#C9A86A;--w:6px;--h:12px"></i><i style="--x:78.7%;--d:7.3s;--t:-3.6s;--s:-41px;--c:#1F9A63;--w:7px;--h:7px"></i><i style="--x:82.0%;--d:8.9s;--t:-11.2s;--s:-38px;--c:#EACD91;--w:6px;--h:12px"></i><i style="--x:83.1%;--d:11.6s;--t:-13.6s;--s:21px;--c:#0E7A4E"></i><i style="--x:85.6%;--d:12.9s;--t:-0.5s;--s:-12px;--c:#F5E3B5;--w:7px;--h:7px"></i><i style="--x:85.5%;--d:14.7s;--t:-2.9s;--s:-25px;--c:#C9A86A"></i><i style="--x:89.0%;--d:13.7s;--t:-11.2s;--s:-19px;--c:#1F9A63;--w:6px;--h:12px"></i><i style="--x:90.5%;--d:14.7s;--t:-8.4s;--s:-21px;--c:#EACD91;--w:7px;--h:7px"></i><i style="--x:91.4%;--d:7.7s;--t:-14.0s;--s:-28px;--c:#0E7A4E;--w:6px;--h:12px"></i><i style="--x:93.2%;--d:7.6s;--t:-1.5s;--s:15px;--c:#F5E3B5"></i><i style="--x:94.6%;--d:9.9s;--t:-7.5s;--s:1px;--c:#C9A86A;--w:7px;--h:7px"></i><i style="--x:97.0%;--d:9.4s;--t:-9.6s;--s:22px;--c:#1F9A63"></i><i style="--x:98.8%;--d:14.5s;--t:-9.7s;--s:-11px;--c:#EACD91;--w:6px;--h:12px"></i>
+</div>
+<div class="giv-ball" aria-hidden="true"><b class="g" style="--x:6%;--d:22s;--t:-3s;--sc:1"></b><b class="e" style="--x:19%;--d:26s;--t:-14s;--sc:0.8"></b><b class="g" style="--x:34%;--d:24s;--t:-8s;--sc:0.9"></b><b class="e" style="--x:52%;--d:28s;--t:-19s;--sc:1"></b><b class="g" style="--x:68%;--d:23s;--t:-5s;--sc:0.85"></b><b class="e" style="--x:82%;--d:27s;--t:-16s;--sc:0.95"></b><b class="g" style="--x:93%;--d:25s;--t:-10s;--sc:0.8"></b></div>
+<div class="wrap giv-grid">
+  <div>
+    <p class="eyebrow ga" style="--i:0" id="giv-eb">2027 Client Giveaway &middot; Open now</p>
+    <h2 class="ga" style="--i:1" id="giv-h">Win one of <em>3 prizes</em> this tax season.</h2>
+    <p class="giv-sub ga" style="--i:2" id="giv-sub">Enter now through April 19, 2027. 3 winners drawn April 20, 2027. Free to enter, one entry per person.</p>
+    <div class="giv-cards">
+      <div class="giv-card ga" style="--i:3"><small>Up to</small><strong>$2,500</strong><span>One month's rent or mortgage</span></div>
+      <div class="giv-card ga" style="--i:4"><small>Up to</small><strong>$1,000</strong><span>Classic Cartier glasses</span></div>
+      <div class="giv-card ga" style="--i:5"><small>Up to</small><strong>$1,500</strong><span>Vacation</span></div>
+    </div>
+    <div class="giv-btns ga" style="--i:6"><a class="btn btn-gold" id="giv-enter" href="/giveaway">Enter free</a><a class="btn btn-line" href="/giveaway-rules">Official Rules</a></div>
+    <p class="giv-fine ga" style="--i:7">No purchase or tax filing necessary. Open to legal U.S. residents 18+. Opens January 2, 2027. Ends April 19, 2027, 11:59 PM ET. Void where prohibited. See <a href="/giveaway-rules">Official Rules</a>.</p>
+  </div>
+  <figure class="giv-pic ga" style="--i:2"><img src="https://files.leadconnectorhq.com/file/6b230f045420d791db76c2ac/giveaway-prizes-bg-celebration.webp" alt="The three prizes: a house with keys, Cartier glasses, and a beach vacation" width="1600" height="900" loading="lazy" decoding="async"></figure>
+</div>
+<script>(function(){var n=Date.now(),q=location.search,el=function(i){return document.getElementById(i)};var open=Date.parse("2027-01-02T00:00:00-05:00"),end=Date.parse("2027-04-20T00:00:00-04:00");var pv=/giveaway-preview/.test(q),soon=pv?/giveaway-preview=soon/.test(q):n<open;if(!pv&&n>=end)return;if(soon){el("giv-eb").innerHTML="2027 Client Giveaway &middot; Opens January 2";el("giv-sub").textContent="Entries open January 2, 2027. 3 winners drawn April 20, 2027. Free to enter, one entry per person.";el("giv-enter").remove()}var s=el("giveaway-banner");s.hidden=false;
+/* play the entrance once the section is on screen; without IntersectionObserver just show it */
+if(!("IntersectionObserver" in window)){s.classList.add("in");return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add("in");o.disconnect()}},{threshold:.2});o.observe(s)})();</script>
+</section>
+
 <!-- SERVICES -->
 <section class="sec ivory" id="services">
   <div class="wrap">
@@ -419,7 +494,7 @@ html.js .ftx .bento.in .pt{animation:btfly 1.3s var(--ease-b) both;animation-del
       <div><h3>Quick links</h3>
         <a href="/services">Services</a><a href="/team">Meet Our Team</a><a href="/remote-filing">Remote Tax Filing</a><a href="/deductions">Tax Deductions Guide</a><a href="/profit-and-loss">Profit &amp; Loss Worksheet</a></div>
       <div><h3>Careers</h3>
-        <a href="/careers">Join Our Team</a><a href="https://links.myfortunetax.com/widget/form/bKhEQ8iKedM8YpkbjI17" target="_blank" rel="noopener">Apply Now</a><a href="https://checklist.myfortunetax.com">Team Checklist</a></div>
+        <a href="/careers">Join Our Team</a><a href="https://links.myfortunetax.com/widget/form/bKhEQ8iKedM8YpkbjI17" target="_blank" rel="noopener">Apply Now</a><a href="https://checklist.myfortunetax.com">Team Checklist</a><a href="/portal">Team Portal</a></div>
       <div><h3>Contact</h3>
         <a href="tel:+15865005390">(586) 500-5390</a><a href="mailto:info@myfortunetax.com">info@myfortunetax.com</a><a href="https://www.instagram.com/fortunetaxadvisors/" target="_blank" rel="noopener">Instagram @fortunetaxadvisors</a><a href="https://links.myfortunetax.com/widget/form/yUDfEdrJrw1IEqsOoGx0" target="_blank" rel="noopener">Tax Season Intake Form</a></div>
     </div>

@@ -1,17 +1,273 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* old portal links with a #section still go straight to that section */if(location.hash.length>1)location.replace('https://fta-portal.fortunetax.workers.dev/'+location.hash)</script>
+<title>Team Portal | Fortune Tax Advisors</title>
+<meta name="description" content="The Fortune Tax Advisors team portal: trainings, the training manual, client links and marketing, for FTA tax preparers.">
 <meta name="robots" content="noindex, nofollow">
-<title>FTA Team Portal has moved</title>
-<link rel="icon" href="/favicon.png">
-<meta http-equiv="refresh" content="0; url=https://fta-portal.fortunetax.workers.dev/">
-<!-- The team portal moved behind a team login (Cloudflare Access). Keep the #section so old links land on the same page. -->
-<script>location.replace('https://fta-portal.fortunetax.workers.dev/' + location.hash)</script>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0B0B;color:#FAF6EC;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#EACD91}</style>
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="FTA Team Portal">
+<meta property="og:description" content="Trainings, the training manual, client links and marketing for the FTA team, in one app.">
+<meta property="og:image" content="https://assets.cdn.filesafe.space/yuXRpvURs16obSKGI62d/media/6ae2181eae0d376721b2023c.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--white:#FFFFFF;--ivory:#FAF8F4;--ink:#171717;--muted:#5C5A55;--line:#E7E3DA;--emerald:#006B48;--emerald-deep:#00543A;--mint:#EAF3EF;--gold:#C9A24D;--gold-text:#7F611E;--gold-tint:#F7F0DF}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Manrope,"Helvetica Neue",Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
+h1,h2,h3,p,ul{margin:0}
+a{color:var(--emerald)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--emerald);outline-offset:3px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.serif,h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+h1{font-size:clamp(40px,5.6vw,66px);line-height:1.03;letter-spacing:-.005em}
+h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1}
+h3{font-size:17px;font-weight:700;line-height:1.35}
+.em{color:var(--emerald)}
+.eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-text)}
+.lead{font-size:clamp(17px,1.5vw,19px);line-height:1.7;color:var(--muted);max-width:540px}
+.muted{color:var(--muted)}
+.rule{display:block;width:72px;height:1px;background:var(--gold)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{text-decoration:none}.logo img{height:44px;width:auto}
+.logo-text{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;color:var(--emerald);text-decoration:none}
+.tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:13px 26px;border-radius:4px;font:inherit;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .15s,color .15s,border-color .15s}
+.btn-primary{background:var(--emerald);color:#fff}
+.btn-primary:hover{background:var(--emerald-deep);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,107,72,.18)}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn-outline:hover{border-color:var(--emerald);color:var(--emerald)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/* sections */
+section{padding:clamp(48px,6vw,80px) 0;overflow-x:clip}
+.ivory{background:var(--ivory)}
+.goldbg{background:var(--gold-tint)}
+.hero .grid{display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center}
+.hero .grid>*{flex:1 1 420px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:18px}
+.frame{position:relative;padding:0 16px 16px 0}
+.frame::before{content:"";position:absolute;top:16px;left:16px;right:0;bottom:0;border:1px solid var(--gold);border-radius:8px}
+.frame img{position:relative;width:100%;aspect-ratio:4/3.2;object-fit:cover;border-radius:8px;background:var(--gold-tint)}
+.due{display:none;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--gold);border-radius:8px;background:#fff;max-width:460px}
+.due.show{display:flex}
+.due b{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;line-height:1;color:var(--emerald);font-variant-numeric:tabular-nums}
+.due span{font-size:14px;line-height:1.4;color:var(--muted)}
+.due strong{color:var(--ink)}
+.head{display:flex;flex-direction:column;gap:10px;max-width:640px;margin-bottom:34px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(23,23,23,.08);border-color:var(--gold)}
+.card p{font-size:15px;color:var(--muted)}
+.card .num small{font-family:Manrope,"Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);margin-left:4px}
+.card .num{font-family:"Cormorant Garamond",Georgia,serif;font-size:40px;font-weight:600;line-height:1;color:var(--gold-text)}
+.icon{width:44px;height:44px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center}
+.icon svg{width:21px;height:21px;stroke:var(--emerald);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* install */
+.devices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.devices{grid-template-columns:minmax(0,1fr)}}
+.device{background:#fff;border-radius:8px;border-top:2px solid var(--gold);padding:26px;display:flex;flex-direction:column;gap:12px}
+.device.mine{box-shadow:0 0 0 2px var(--emerald) inset}
+.device .you{display:none;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--emerald);border-radius:999px;padding:4px 10px}
+.device.mine .you{display:inline-block}
+.device ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;color:var(--muted)}
+.device ol b{color:var(--ink)}
+.note{font-size:14px;color:var(--muted);margin-top:22px;max-width:720px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+@media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border-top:1px solid var(--gold);padding:20px 0 14px;display:flex;flex-direction:column;gap:8px}
+.step b{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;font-weight:600;line-height:1;color:var(--gold-text)}
+.step p{font-size:15px;color:var(--muted)}
+/* footer */
+footer{background:var(--ink);color:#EACD91}
+footer .wrap{padding-top:44px;padding-bottom:32px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+footer img{height:52px;width:auto}
+footer a{color:#EACD91;text-decoration:none}
+footer a:hover{color:var(--gold)}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+footer .copy{width:100%;border-top:1px solid rgba(201,162,77,.5);padding-top:20px;font-size:13px;color:#EACD91}
+/* motion */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.hero .stack>*{animation:up .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hero .stack>*:nth-child(2){animation-delay:.1s}.hero .stack>*:nth-child(3){animation-delay:.2s}.hero .stack>*:nth-child(4){animation-delay:.35s}.hero .stack>*:nth-child(5){animation-delay:.5s}.hero .stack>*:nth-child(6){animation-delay:.65s}
+.hero .frame{animation:wipe 1.2s cubic-bezier(.7,0,.2,1) .25s backwards}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes wipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+<style>
+/* luxury look, matching myfortunetax.com (Home, Careers) */
+:root{--ivory:#FAF6EC;--ink:#141414;--muted:#55534E;--line:#E4D9C2;--emerald:#006B43;--emerald-deep:#004F32;--gold:#A58A5B;--gold-text:#8A6F3E;--gold-tint:#F6EEDC;--black:#0A0A0A}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+h1,h2{font-weight:500}
+header{background:rgba(10,10,10,.94);border-bottom:1px solid rgba(165,138,91,.4)}
+.tag{color:#D9BC82;border-color:rgba(165,138,91,.5);font-weight:500;letter-spacing:.24em}
+.eyebrow{font-weight:500;letter-spacing:.32em}
+.btn{border-radius:999px;text-transform:uppercase;letter-spacing:.14em;font-size:12.5px;min-height:52px;padding:0 28px}
+.btn-primary{background:linear-gradient(135deg,#EACD91,#A58A5B);color:var(--black)}
+.btn-primary:hover{background:linear-gradient(135deg,#EACD91,#A58A5B);box-shadow:0 10px 28px rgba(165,138,91,.35)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--gold)}
+.btn-outline:hover{background:rgba(165,138,91,.08);color:var(--ink);border-color:var(--gold)}
+.hero{position:relative;isolation:isolate;background:var(--black);color:#fff;padding:clamp(64px,8vw,110px) 0}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 90% -10%,rgba(14,74,49,.55),transparent 65%),radial-gradient(700px 420px at -10% 110%,rgba(165,138,91,.16),transparent 60%)}
+.hero .eyebrow{color:#D9BC82}
+.hero .rule{background:rgba(165,138,91,.7)}
+.hero h1{color:#fff}
+.hero h1 .em{background:linear-gradient(135deg,#EACD91,#A58A5B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#EACD91;font-style:italic;padding-right:.06em}
+.hero .lead{color:rgba(255,255,255,.78)}
+.hero .due{background:rgba(255,255,255,.03);border-color:rgba(234,205,145,.45)}
+.hero .due b{color:#EACD91}
+.hero .due span{color:rgba(255,255,255,.65)}
+.hero .due strong{color:#fff}
+.hero .btn-outline{color:#fff}
+.hero .btn-outline:hover{background:rgba(234,205,145,.1);color:#fff}
+.frame::before{border-radius:0;border-color:rgba(165,138,91,.7)}
+.frame img{border-radius:0}
+.strip{background:linear-gradient(90deg,#A58A5B,#EACD91 50%,#A58A5B);border-top:1px solid #7d6640;border-bottom:1px solid #7d6640;overflow:hidden;white-space:nowrap}
+.strip div{display:inline-flex;gap:34px;align-items:center;padding:15px 0;animation:marq 38s linear infinite}
+.strip span{font-family:"Cormorant Garamond",Georgia,serif;color:#1a160f;font-weight:500;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(15px,1.4vw,19px)}
+.strip i{width:7px;height:7px;background:#1a160f;transform:rotate(45deg);flex:none}
+@keyframes marq{to{transform:translateX(-50%)}}
+.card{border-radius:10px;border-top:2px solid var(--gold)}
+.icon{background:var(--gold-tint)}.icon svg{stroke:var(--gold-text)}
+.device{border-radius:10px;border:1px solid var(--line);border-top:2px solid var(--gold)}
+.device.mine{box-shadow:0 0 0 2px var(--gold) inset}
+.device .you{background:linear-gradient(135deg,#EACD91,#A58A5B);color:var(--black)}
+#install{background:#fff}
+.goldbg{background:var(--black);color:#fff;position:relative;isolation:isolate}
+.goldbg::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(800px 420px at 100% 0,rgba(14,74,49,.45),transparent 65%)}
+.goldbg h2,.goldbg h3{color:#fff}
+.goldbg .eyebrow{color:#D9BC82}
+.goldbg .step{border-top-color:rgba(234,205,145,.6)}
+.goldbg .step b{color:#EACD91}
+.goldbg .step p{color:rgba(255,255,255,.7)}
+footer{background:#050505;border-top:1px solid rgba(165,138,91,.4)}
+footer a:hover{color:#fff}
+footer .copy{border-top-color:rgba(165,138,91,.3)}
+a:focus-visible,button:focus-visible{outline-color:#A58A5B}
+@media(prefers-reduced-motion:reduce){.strip div,.hero::after{animation:none!important}}
+</style>
 </head>
 <body>
-<p>The FTA Team Portal has moved and now needs a team login.<br><a href="https://fta-portal.fortunetax.workers.dev/">Open the Team Portal</a></p>
+<header><div class="wrap">
+  <a class="logo" href="https://myfortunetax.com" aria-label="Fortune Tax Advisors website"><img src="https://assets.cdn.filesafe.space/yuXRpvURs16obSKGI62d/media/6ae2181d736386d0dc2d5870.png" alt="Fortune Tax Advisors — Where Strategy Builds Wealth" width="168" height="44" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="logo-text" style="display:none">Fortune Tax Advisors</span></a>
+  <span class="tag">Team only</span>
+</div></header>
+
+<main>
+<section class="hero" data-particles="234,205,145"><div class="wrap"><div class="grid">
+  <div class="stack">
+    <span class="eyebrow">FTA Team · Trainings and tools</span>
+    <span class="rule" aria-hidden="true"></span>
+    <h1>Your team <span class="em">portal.</span></h1>
+    <p class="lead">Trainings, the FTA Training Manual, client links, calendars and marketing, all in one place. Open it when a client asks you something. Sign in with your team login.</p>
+    
+    <div class="actions">
+      <a class="btn btn-primary" href="https://fta-portal.fortunetax.workers.dev/">Open the portal <span aria-hidden="true">→</span></a>
+      <a class="btn btn-outline" href="#install">Install on my phone</a>
+      <a class="btn btn-outline" href="https://checklist.myfortunetax.com">Team Checklist <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="frame"><img src="https://assets.cdn.filesafe.space/yuXRpvURs16obSKGI62d/media/6ae2181eae0d376721b2023c.jpg" alt="Five Fortune Tax Advisors team members smiling on a sofa in matching black polos"></div>
+</div></div></section>
+
+<div class="strip" aria-hidden="true"><div><span>Integrity</span><i></i><span>Education</span><i></i><span>Growth</span><i></i><span>Where Strategy Builds Wealth</span><i></i><span>Accuracy</span><i></i><span>Integrity</span><i></i><span>Education</span><i></i><span>Growth</span><i></i><span>Where Strategy Builds Wealth</span><i></i><span>Accuracy</span><i></i></div></div>
+<section class="ivory"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">What's inside</span><h2>Everything, one app.</h2></div>
+  <div class="cards">
+<div class="card rv"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/></svg></span><h3>Trainings</h3><p>Every Zoom training, the Start to Finish videos and the tax software video, each with a transcript.</p></div>
+<div class="card rv"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg></span><h3>Training manual</h3><p>The FTA Training Manual 2027: returns, scripts, fees, deadlines and the rules, page by page.</p></div>
+<div class="card rv"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><h3>Client links</h3><p>Your client link, preparer calendars, app help for clients and messages ready to send.</p></div>
+<div class="card rv"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><h3>Marketing and events</h3><p>Templates and reels, the 2027 Client Giveaway and the Brand Day guide.</p></div>
+</div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Install the app</span><h2>Add it to your home screen.</h2><p class="muted">It takes about 10 seconds. After that it opens like any app, full screen, with the FTA icon. You still sign in the same way.</p></div>
+  <div class="devices">
+    <div class="device rv" data-os="ios"><span class="you">Your device</span><h3>iPhone or iPad</h3><ol><li>Open the portal in <b>Safari</b> and sign in</li><li>Tap <b>Share</b> (the square with an arrow)</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b></li></ol></div>
+    <div class="device rv" data-os="android"><span class="you">Your device</span><h3>Android</h3><ol><li>Open the portal in <b>Chrome</b> and sign in</li><li>Tap the <b>three dots</b> at the top right</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b></li></ol></div>
+    <div class="device rv" data-os="desktop"><span class="you">Your device</span><h3>Windows or Mac</h3><ol><li>Open the portal in <b>Chrome</b> or <b>Edge</b> and sign in</li><li>Click the <b>install icon</b> at the right end of the address bar</li><li>Click <b>Install</b></li></ol></div>
+  </div>
+  <div class="actions" style="margin-top:28px"><a class="btn btn-primary" href="https://fta-portal.fortunetax.workers.dev/">Open the portal <span aria-hidden="true">→</span></a></div>
+  <p class="note">The portal is for the FTA team only. If it won't let you sign in, message Ariel.</p>
+</div></section>
+
+<section class="goldbg" data-particles="234,205,145"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">How it works</span><h2>Three simple steps.</h2></div>
+  <div class="steps">
+    <div class="step rv"><b>01</b><h3>Sign in</h3><p>Open the portal and sign in with your team login.</p></div>
+    <div class="step rv"><b>02</b><h3>Install it</h3><p>Add the portal to your home screen so it is one tap away.</p></div>
+    <div class="step rv"><b>03</b><h3>Use it every day</h3><p>Open a training, the manual or a client link whenever a client asks you something.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="https://assets.cdn.filesafe.space/yuXRpvURs16obSKGI62d/media/6ae2181d736386d0dc2d5870.png" alt="Fortune Tax Advisors — Where Strategy Builds Wealth" width="200" height="52" loading="lazy">
+  <nav class="links" aria-label="Footer"><a href="https://fta-portal.fortunetax.workers.dev/">Open the portal</a><a href="https://checklist.myfortunetax.com">Team Checklist</a><a href="https://myfortunetax.com">Website</a><a href="https://myfortunetax.com/marketing" target="_blank" rel="noopener">Marketing Toolkit</a><a href="https://myfortunetax.com/careers">Join the Team</a><a href="tel:+15865005390">(586) 500-5390</a></nav>
+  <span class="copy">© 2026 Fortune Tax Advisors LLC. All rights reserved.</span>
+</div></footer>
+
+<script>
+(function(){
+  /* highlight the install steps for this visitor's device */
+  var ua=navigator.userAgent||"",os=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"ios":/android/i.test(ua)?"android":"desktop";
+  var mine=document.querySelector('.device[data-os="'+os+'"]');if(mine)mine.classList.add("mine");
+
+  /* scroll reveal */
+  var rv=document.querySelectorAll(".rv"),reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce&&"IntersectionObserver" in window){document.documentElement.classList.add("js");
+    rv.forEach(function(el){var s=[].filter.call(el.parentNode.children,function(c){return c.classList.contains("rv")});var i=s.indexOf(el);if(i>0)el.style.setProperty("--d",Math.min(i,5)*.09+"s")});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+    rv.forEach(function(el){io.observe(el)});setTimeout(function(){rv.forEach(function(el){el.classList.add("in")})},5000)}
+
+  })();
+</script>
+<style>.fta-pcv{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}</style>
+<script>
+/* gold particle drift: rises slowly behind sections marked data-particles="r,g,b" */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.requestAnimationFrame)return;
+  document.querySelectorAll('[data-particles]').forEach(function(root){
+    var cv=document.createElement('canvas');cv.className='fta-pcv';cv.setAttribute('aria-hidden','true');root.appendChild(cv);
+    var ctx=cv.getContext('2d'),rgb=root.dataset.particles,w=0,h=0,dpr=1,ps=[],on=false,last=0,t=0;
+    function fit(){w=root.clientWidth;h=root.clientHeight;
+      dpr=Math.min(window.devicePixelRatio||1,2,Math.sqrt(8e6/Math.max(1,w*h))); /* caps canvas memory on the tall policy area */
+      cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+      var n=Math.min(140,Math.round(w*h/9000));
+      while(ps.length<n)ps.push({x:Math.random(),y:Math.random(),z:Math.random(),ph:Math.random()*6.28});ps.length=n}
+    function loop(now){
+      if(!on)return;requestAnimationFrame(loop);
+      var dt=now-last;last=now;if(dt>200)return;
+      if(root.clientWidth!==w||root.clientHeight!==h)fit();
+      t+=dt/1000;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+      for(var i=0;i<ps.length;i++){var p=ps[i];
+        p.y-=dt/1000*(10+p.z*40)/h;
+        if(p.y<-.05){p.y=1.05;p.x=Math.random()}
+        ctx.beginPath();
+        ctx.arc(p.x*w+Math.sin(t*.5+p.ph)*7*(.4+p.z),p.y*h,.9+p.z*2.6,0,6.2832);
+        ctx.fillStyle='rgba('+rgb+','+(.14+p.z*.5).toFixed(2)+')';ctx.fill()}
+    }
+    fit();
+    /* only animate while the section is on screen */
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(loop)}on=v}).observe(root);
+    else{on=true;requestAnimationFrame(loop)}
+  });
+})();
+</script>
 </body>
 </html>
