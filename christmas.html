@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Merry Christmas | Fortune Tax Advisors</title>
+<meta name="description" content="A Christmas gift from the Fortune Tax Advisors family.">
+<meta property="og:title" content="A Christmas gift from the FTA family">
+<meta property="og:description" content="Tap to open your gift.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myfortunetax.com/christmas">
+<meta property="og:image" content="https://myfortunetax.com/christmas-poster-pig.jpg">
+<meta property="og:image:alt" content="An emerald gift box with a gold ribbon beside a Christmas tree">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --black:#0A0A0A;--ivory:#FAF6EC;--ink:#1d1b17;--mut:#5b574e;
+  --em:#006B43;--em-d:#003D27;
+  --red:#A3161C;--red-d:#6B0E12;--gold:#A58A5B;--gold2:#EACD91;--gold-t:#8A6F3E;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:Inter,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{min-height:100%;background:var(--black);color:#fff;font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.stage{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:88px max(16px,env(safe-area-inset-left)) 72px;isolation:isolate;overflow:hidden}
+/* emerald glow over black marble, gold light at the bottom */
+.stage::before{content:"";position:absolute;inset:0;z-index:-4;background:
+  radial-gradient(ellipse 70% 50% at 50% 0%,rgba(0,107,67,.55),transparent 70%),
+  radial-gradient(ellipse 60% 35% at 50% 100%,rgba(234,205,145,.16),transparent 70%),
+  radial-gradient(ellipse 40% 45% at 0% 100%,rgba(163,22,28,.30),transparent 70%),
+  radial-gradient(ellipse 40% 45% at 100% 100%,rgba(163,22,28,.30),transparent 70%),
+  linear-gradient(118deg,transparent 0 36%,rgba(234,205,145,.06) 40%,transparent 46%),
+  linear-gradient(62deg,transparent 0 54%,rgba(255,255,255,.035) 57%,transparent 61%),
+  linear-gradient(150deg,transparent 0 70%,rgba(234,205,145,.04) 73%,transparent 76%),#0A0A0A}
+/* gold garland lights along the top */
+.lights{position:absolute;top:0;left:0;right:0;height:70px;z-index:-1;pointer-events:none}
+.lights svg{width:100%;height:100%}
+.bulb{animation:twinkle var(--t) ease-in-out var(--dl) infinite alternate}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+.brand{position:absolute;top:30px;left:0;right:0;display:flex;justify-content:center}
+.brand img{height:38px;width:auto;opacity:.95}
+
+/* gold snow */
+.snow{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-30px;width:var(--s);height:var(--s);opacity:0;animation:fall var(--d) linear var(--dl) infinite}
+.flake svg{width:100%;height:100%;animation:spin calc(var(--d)*1.5) linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-30px,0);opacity:0}8%{opacity:var(--o)}90%{opacity:var(--o)}100%{transform:translate3d(var(--x),110vh,0);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flake.near{filter:blur(1.5px)}
+.flake.dot{border-radius:50%;animation-name:fall,twinkle;animation-duration:var(--d),calc(var(--d)/6);animation-timing-function:linear,ease-in-out;animation-delay:var(--dl),0s;animation-iteration-count:infinite;animation-direction:normal,alternate}
+
+/* Christmas trees in the background */
+.trees{position:absolute;inset:0;z-index:-3;pointer-events:none;overflow:hidden}
+.tree{position:absolute;bottom:-2vh;height:var(--h);aspect-ratio:2/3;opacity:var(--op);filter:drop-shadow(0 0 30px rgba(0,107,67,.35))}
+.tree svg{width:100%;height:100%;overflow:visible}
+.tree .tl{animation:twinkle var(--t) ease-in-out var(--dl) infinite alternate}
+.tree .star{transform-origin:100px 16px;animation:glow 2.6s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.7;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
+
+/* ornaments hanging from the garland */
+.orns{position:absolute;top:0;left:0;right:0;z-index:-1;pointer-events:none}
+.orn{position:absolute;top:22px;left:var(--l);width:30px;transform-origin:50% 0;animation:swing var(--t) ease-in-out var(--dl) infinite alternate}
+.orn svg{display:block;width:30px;height:auto;overflow:visible}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+/* gold sparkle burst when the card appears */
+.burst{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.spark{position:absolute;left:50%;top:40%;width:var(--s);height:var(--s);background:var(--c);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:pop var(--d) cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1);opacity:0}}
+
+/* the gift (Gemini video) */
+.scene{position:relative;width:min(720px,100%);min-width:0;text-align:center;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .7s ease}
+.to{margin:0 0 20px;font:italic 500 clamp(24px,6vw,32px)/1.2 var(--serif);color:#fff}
+.to small{display:block;margin-bottom:8px;font:500 10.5px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;font-style:normal;color:var(--gold2)}
+.gift{position:relative;margin:0 12px}
+.gift::before{content:"";position:absolute;inset:-10px;border:1px solid rgba(234,205,145,.55);pointer-events:none}
+.gift video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0A0A0A;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.tap{position:absolute;inset:0;border:0;padding:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,10,.55));cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;color:var(--gold2);font:600 12px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase}
+.tap span{padding:13px 22px;border:1px solid rgba(234,205,145,.6);border-radius:999px;background:rgba(10,10,10,.55);animation:pulse 2.2s ease-in-out infinite}
+.tap:focus-visible{outline:2px solid var(--gold2);outline-offset:14px}
+@keyframes pulse{50%{opacity:.55}}
+.skip{margin-top:26px;background:none;border:0;color:rgba(234,205,145,.75);font:500 11px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;cursor:pointer;visibility:hidden}
+.playing .tap{display:none}
+.playing .skip{visibility:visible}
+.revealed .scene{transform:translateY(30vh) scale(.92);opacity:0;pointer-events:none}
+
+/* the card */
+.card{position:absolute;inset:0;display:grid;place-items:center;padding:88px max(16px,env(safe-area-inset-left)) 40px;opacity:0;visibility:hidden;transform:translateY(24px) scale(.97);transition:opacity .8s ease .15s,transform .9s cubic-bezier(.2,.8,.2,1) .15s,visibility 0s .9s;overflow-y:auto}
+.revealed .card{opacity:1;visibility:visible;transform:none;transition-delay:.15s,.15s,0s}
+.paper{position:relative;width:min(560px,100%);background:var(--ivory);color:var(--ink);padding:clamp(34px,6vw,56px) clamp(24px,6vw,54px) clamp(30px,5vw,46px);box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.paper::before{content:"";position:absolute;inset:10px;border:1px solid rgba(165,138,91,.65);pointer-events:none}
+.paper::after{content:"";position:absolute;inset:15px;border:1px solid rgba(165,138,91,.28);pointer-events:none}
+.paper{margin-top:30px;padding-top:clamp(58px,10vw,66px);background:
+  radial-gradient(ellipse 80% 30% at 50% 0%,rgba(234,205,145,.28),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg stroke='%23A58A5B' stroke-opacity='.10' stroke-width='1' fill='none'%3E%3Cpath d='M22 10v24M11.6 16l20.8 12M11.6 28l20.8-12M67 55v22M57.5 60.5l19 11M57.5 71.5l19-11'/%3E%3C/g%3E%3C/svg%3E"),var(--ivory)}
+.bow{position:absolute;left:50%;top:-40px;width:118px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.bow svg,.holly svg{display:block;width:100%;height:auto}
+.holly{position:absolute;width:clamp(58px,14vw,84px);z-index:1;pointer-events:none}
+.holly.tl{top:4px;left:4px}
+.holly.br{bottom:4px;right:4px;transform:rotate(180deg)}
+.shine{background:linear-gradient(100deg,#8A6F3E 20%,#EACD91 40%,#C9A86A 50%,#8A6F3E 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.rule svg{width:74px;height:auto;overflow:visible}
+.rule .ball{transform-box:fill-box;transform-origin:50% 0;animation:swing 2.4s ease-in-out infinite alternate}
+.eyebrow{margin:0 0 12px;text-align:center;font:600 11px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold-t)}
+.paper h1{margin:0;text-align:center;font:italic 500 clamp(44px,10vw,62px)/1 var(--serif);color:var(--red)}
+.sub{margin:8px 0 0;text-align:center;font:italic 500 clamp(20px,5vw,24px)/1.2 var(--serif);color:var(--gold-t)}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:18px 0 26px;color:var(--gold)}
+.rule::before,.rule::after{content:"";width:60px;height:1px;background:currentColor}
+.photo{position:relative;margin:0 14px 8px 14px}
+.photo::before{content:"";position:absolute;inset:-12px 12px 12px -12px;border:1px solid var(--gold)}
+.photo img{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0A0A0A}
+.cap{margin:0 0 28px;text-align:center;font:italic 500 17px/1.4 var(--serif);color:var(--gold-t)}
+.msg p{margin:0 0 14px;font-size:16px;line-height:1.75;color:var(--mut)}
+.msg .dear{font:500 24px/1.3 var(--serif);color:var(--ink);margin-bottom:12px}
+.msg .closing{font:italic 500 23px/1.35 var(--serif);color:var(--em);margin:20px 0 4px;text-align:center}
+.sign{margin-top:26px;text-align:center}
+.sign small{display:block;font:500 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-t);margin-bottom:10px}
+.sign b{display:block;font:italic 600 30px/1.1 var(--serif);color:var(--ink)}
+.sign span{display:block;margin-top:12px;font:500 11px/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold-t)}
+.foot{margin-top:28px;padding-top:20px;border-top:1px solid rgba(165,138,91,.35);display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;font-size:13px}
+.foot a{color:var(--em);text-decoration:none;font-weight:600}
+.foot a:hover{text-decoration:underline}
+.again{display:block;margin:22px auto 0;background:none;border:1px solid rgba(234,205,145,.55);color:var(--gold2);border-radius:999px;padding:12px 24px;font:600 11.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.again:hover{background:rgba(234,205,145,.1)}
+/* phones: taller crop of the same video so the gift fills the screen */
+@media (max-width:600px){.gift video{aspect-ratio:4/5;object-position:52% 50%}}
+@media (max-width:600px){.orn:nth-child(n+3){display:none}.tree{--op:.4!important;height:calc(var(--h)*.5)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.flake{display:none}}
+.mus{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;padding:9px 14px;border:1px solid rgba(234,205,145,.6);border-radius:999px;background:rgba(10,10,10,.6);color:#EACD91;font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.mus:focus-visible{outline:2px solid #EACD91;outline-offset:3px}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="trees" id="trees" aria-hidden="true"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <div class="orns" id="orns" aria-hidden="true"></div>
+  <div class="burst" id="burst" aria-hidden="true"></div>
+  <div class="brand"><img src="/img/logo-white.webp" alt="Fortune Tax Advisors" width="641" height="168"></div>
+
+  <div class="scene" id="scene">
+    <p class="to"><small>A gift for</small><span>our valued client</span></p>
+    <div class="gift">
+      <video id="vid" src="/christmas-video-pig.mp4" poster="/christmas-poster-pig.jpg" width="1280" height="720" playsinline preload="auto" aria-label="An emerald gift box opening with gold light"></video>
+      <audio id="bgm" src="/christmas-music.mp3" loop preload="auto"></audio>
+      <button class="tap" id="tap" type="button" aria-label="Open your Christmas gift"><span>Tap the gift to open</span></button>
+    </div>
+    <button class="skip" id="skip" type="button">Skip to my card</button>
+  </div>
+
+  <section class="card" aria-live="polite">
+    <article class="paper">
+      <div class="bow" aria-hidden="true"><svg viewBox="0 0 120 80"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2343A"/><stop offset=".5" stop-color="#A3161C"/><stop offset="1" stop-color="#6B0E12"/></linearGradient></defs>
+        <path d="M56 40 L36 76 L45 71 L50 79 L62 42Z M64 40 L84 76 L75 71 L70 79 L58 42Z" fill="url(#gb)"/>
+        <path d="M60 38 C36 6 6 14 16 34 C24 50 46 44 60 38Z M60 38 C84 6 114 14 104 34 C96 50 74 44 60 38Z" fill="url(#gb)" stroke="#EACD91" stroke-opacity=".9"/>
+        <path d="M58 37 C40 18 22 20 24 32 M62 37 C80 18 98 20 96 32" fill="none" stroke="#EACD91" stroke-opacity=".6"/>
+        <rect x="52" y="31" width="16" height="15" rx="5" fill="url(#gb)" stroke="#EACD91" stroke-opacity=".9"/></svg></div>
+      <div class="holly tl" aria-hidden="true"><svg viewBox="0 0 62 62"><g fill="#006B43"><path d="M6 8 Q30 -2 58 14 Q50 18 52 24 Q44 22 40 28 Q34 22 28 26 Q26 18 18 18 Q16 10 6 8Z"/><path d="M8 12 Q4 36 22 60 Q24 52 30 52 Q28 44 34 40 Q26 36 28 30 Q20 30 18 22 Q12 22 8 12Z" fill="#00563a"/></g><g stroke="#003D27" stroke-width=".8" fill="none"><path d="M8 9 Q32 8 56 15"/><path d="M9 13 Q14 38 22 58"/></g><circle cx="12" cy="12" r="5.5" fill="#B3181E"/><circle cx="21" cy="9" r="4.5" fill="#D42A2F"/><circle cx="16" cy="20" r="4" fill="#8E1015"/></svg></div>
+      <div class="holly br" aria-hidden="true"><svg viewBox="0 0 62 62"><g fill="#006B43"><path d="M6 8 Q30 -2 58 14 Q50 18 52 24 Q44 22 40 28 Q34 22 28 26 Q26 18 18 18 Q16 10 6 8Z"/><path d="M8 12 Q4 36 22 60 Q24 52 30 52 Q28 44 34 40 Q26 36 28 30 Q20 30 18 22 Q12 22 8 12Z" fill="#00563a"/></g><g stroke="#003D27" stroke-width=".8" fill="none"><path d="M8 9 Q32 8 56 15"/><path d="M9 13 Q14 38 22 58"/></g><circle cx="12" cy="12" r="5.5" fill="#B3181E"/><circle cx="21" cy="9" r="4.5" fill="#D42A2F"/><circle cx="16" cy="20" r="4" fill="#8E1015"/></svg></div>
+      <p class="eyebrow">From our family to yours</p>
+      <h1>Merry Christmas</h1>
+      <p class="sub shine">&amp; Happy New Year</p>
+      <div class="rule" aria-hidden="true"><svg viewBox="0 0 74 30"><path d="M0 2 H74" stroke="#A58A5B" stroke-width="1"/><g class="ball"><path d="M17 2v8" stroke="#A58A5B"/><circle cx="17" cy="15" r="5" fill="#006B43"/><circle cx="15.5" cy="13.5" r="1.4" fill="#fff" fill-opacity=".5"/></g><g class="ball" style="animation-delay:-.8s"><path d="M37 2v12" stroke="#A58A5B"/><rect x="34.5" y="12.5" width="5" height="3" fill="#8E7243"/><circle cx="37" cy="21" r="6.5" fill="#A3161C"/><circle cx="35" cy="19" r="1.8" fill="#fff" fill-opacity=".6"/></g><g class="ball" style="animation-delay:-1.6s"><path d="M57 2v8" stroke="#A58A5B"/><circle cx="57" cy="15" r="5" fill="#006B43"/><circle cx="55.5" cy="13.5" r="1.4" fill="#fff" fill-opacity=".5"/></g></svg></div>
+      <div class="photo"><img src="/img/hero-team-1280.webp" alt="The Fortune Tax Advisors team" width="1280" height="720" loading="lazy"></div>
+      <p class="cap">Your Fortune Tax Advisors team</p>
+      <div class="msg">
+        <p class="dear">Dear Valued Client,</p>
+        <p>As the year comes to a close, all of us at Fortune Tax Advisors want to thank you for the trust you have placed in us. Being part of your financial journey is a gift we never take for granted.</p>
+        <p>May your Christmas be filled with warmth, peace and time with the people you love, and may the New Year bring you health, happiness and prosperity.</p>
+        <p class="closing">From our FTA family to yours, Merry Christmas and Happy New Year.</p>
+      </div>
+      <div class="sign">
+        <small>Warmest wishes</small>
+        <b>Samara Dean &amp; the FTA family</b>
+        <span>Where Strategy Builds Wealth</span>
+      </div>
+      <div class="foot">
+        <a href="/">myfortunetax.com</a>
+        <a href="tel:+15865005390">(586) 500-5390</a>
+      </div>
+    </article>
+    <button class="again" id="again" type="button">Open it again</button>
+  </section>
+<button class="mus" id="mus" type="button" aria-pressed="false" aria-label="Mute music" hidden>Music on</button>
+</main>
+<script>
+(function(){
+  /* gold snow */
+  var S=document.getElementById("snow"),cols=["#EACD91","#C9A86A","#FAF6EC","#A58A5B"];
+  var flake='<svg viewBox="0 0 40 40"><g stroke="C" stroke-width="2" stroke-linecap="round" fill="none"><path d="M20 3v34M5.3 11.5l29.4 17M5.3 28.5l29.4-17"/><path d="M15 6l5 5 5-5M15 34l5-5 5 5"/></g></svg>';
+  var n=innerWidth<600?45:90;
+  for(var i=0;i<n;i++){var d=document.createElement("span"),dot=i%3!==0,near=i%9===0,c=cols[i%cols.length];
+    var s=near?(22+Math.random()*14):dot?(2.5+Math.random()*4.5):(10+Math.random()*12);
+    d.className="flake"+(dot&&!near?" dot":"")+(near?" near":"");
+    d.style.cssText="left:"+(Math.random()*100)+"%;--s:"+s+"px;--d:"+(near?7+Math.random()*4:9+Math.random()*12)+"s;--dl:"+(-Math.random()*20)+"s;--x:"+(Math.random()*160-80)+"px;--o:"+(near?.35:.35+Math.random()*.55);
+    if(dot&&!near){d.style.background=c;d.style.boxShadow="0 0 6px "+c}else d.innerHTML=flake.replace("C",c);
+    S.appendChild(d)}
+
+  /* background trees: emerald tiers, gold garland, gold star, twinkling lights */
+  function tree(id){var lights="",tiers=[[18,95,38],[60,165,55],[110,245,75]];
+    for(var k=0;k<46;k++){var t=tiers[k%3],y=t[0]+20+Math.random()*(t[1]-t[0]-24),half=t[2]*(y-t[0])/(t[1]-t[0])*.85,x=100+(Math.random()*2-1)*half;
+      lights+='<circle class="tl" style="--t:'+(0.8+Math.random()*1.8).toFixed(2)+'s;--dl:'+(-Math.random()*2).toFixed(2)+'s" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(1.6+Math.random()*1.6).toFixed(1)+'" fill="'+(k%4===1?"#D42A2F":k%4?"#EACD91":"#FAF6EC")+'"/>'}
+    return '<svg viewBox="0 0 200 300"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00834E"/><stop offset="1" stop-color="#002a1b"/></linearGradient></defs>'+
+      '<rect x="91" y="242" width="18" height="40" fill="#2a1d10"/>'+
+      '<path d="M100 110 L25 245 Q62 232 100 246 Q138 232 175 245Z M100 60 L45 165 Q72 155 100 166 Q128 155 155 165Z M100 18 L62 95 Q81 88 100 96 Q119 88 138 95Z" fill="url(#'+id+')"/>'+
+      '<path d="M70 80 Q100 92 128 74 M56 140 Q100 158 146 132 M40 215 Q100 238 162 206" fill="none" stroke="#C9A86A" stroke-width="1.6" stroke-opacity=".8"/>'+lights+
+      '<path class="star" d="M100 2l4 9.5 10 .8-7.7 6.5 2.4 9.8L100 23.3l-8.7 5.3 2.4-9.8-7.7-6.5 10-.8z" fill="#EACD91" filter="drop-shadow(0 0 6px #EACD91)"/></svg>'}
+  var T=document.getElementById("trees"),spots=[["-4%","74vh",.75],["13%","46vh",.45],["auto","68vh",.7,"-3%"],["auto","40vh",.4,"15%"]];
+  spots.forEach(function(p,i){var e=document.createElement("div");e.className="tree";e.style.cssText="left:"+p[0]+";"+(p[3]?"right:"+p[3]+";":"")+"--h:"+p[1]+";--op:"+p[2];e.innerHTML=tree("tg"+i);T.appendChild(e)});
+
+  /* ornaments hanging from the garland */
+  var O=document.getElementById("orns");[["8%",70,"#C9A86A"],["91%",90,"#A3161C"],["20%",120,"#006B43"],["80%",56,"#C9A86A"],["30%",44,"#A3161C"],["70%",104,"#EACD91"]].forEach(function(o){
+    var e=document.createElement("div");e.className="orn";e.style.cssText="--l:"+o[0]+";--t:"+(2+Math.random()*1.5).toFixed(2)+"s;--dl:"+(-Math.random()*2).toFixed(2)+"s";
+    e.innerHTML='<svg viewBox="0 0 30 '+(o[1]+30)+'"><path d="M15 0v'+o[1]+'" stroke="#A58A5B" stroke-opacity=".7"/><rect x="11" y="'+(o[1]-1)+'" width="8" height="5" rx="1" fill="#8E7243"/><circle cx="15" cy="'+(o[1]+15)+'" r="11" fill="'+o[2]+'"/><circle cx="15" cy="'+(o[1]+15)+'" r="11" fill="none" stroke="#EACD91" stroke-opacity=".5"/><path d="M5 '+(o[1]+14)+' Q15 '+(o[1]+19)+' 25 '+(o[1]+14)+'" stroke="#EACD91" stroke-opacity=".7" fill="none"/><circle cx="11" cy="'+(o[1]+10)+'" r="3" fill="#fff" fill-opacity=".45"/></svg>';
+    O.appendChild(e)});
+
+  /* gold sparkle burst */
+  function burst(){var B=document.getElementById("burst");B.innerHTML="";for(var i=0;i<60;i++){var p=document.createElement("span"),a=Math.random()*Math.PI*2,v=120+Math.random()*Math.min(innerWidth,800)*.55;
+    p.className="spark";p.style.cssText="--s:"+(6+Math.random()*12)+"px;--c:"+["#EACD91","#C9A86A","#D42A2F","#FAF6EC"][i%4]+";--d:"+(1.2+Math.random()*1.2)+"s;--x:"+(Math.cos(a)*v).toFixed(0)+"px;--y:"+(Math.sin(a)*v+120).toFixed(0)+"px;--r:"+(Math.random()*360).toFixed(0)+"deg";B.appendChild(p)}
+    setTimeout(function(){B.innerHTML=""},2600)}
+
+  /* garland: a gold wire with twinkling bulbs */
+  var w=1200,pts=[],bulbs="";for(var x=0;x<=w;x+=10)pts.push(x+","+(18+Math.sin(x/w*Math.PI*6)*12+12).toFixed(1));
+  for(var b=30;b<w;b+=60){var y=18+Math.sin(b/w*Math.PI*6)*12+12;bulbs+='<circle class="bulb" style="--t:'+(1.2+Math.random()*1.6)+'s;--dl:'+(-Math.random()*2)+'s" cx="'+b+'" cy="'+(y+6).toFixed(1)+'" r="4" fill="'+["#EACD91","#D42A2F","#00A86B"][(b-30)/60%3]+'" filter="url(#g)"/>'}
+  document.getElementById("lights").innerHTML='<svg viewBox="0 0 '+w+' 70" preserveAspectRatio="none"><defs><filter id="g" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><polyline points="'+pts.join(" ")+'" fill="none" stroke="#A58A5B" stroke-opacity=".6" stroke-width="1.2"/>'+bulbs+'</svg>';
+
+  /* open: play the gift video with sound, then show the card when it ends */
+  var st=document.getElementById("stage"),vid=document.getElementById("vid"),busy=false;
+  function reveal(){if(st.classList.contains("revealed"))return;vid.pause();st.classList.add("revealed");burst();document.getElementById("again").focus({preventScroll:true})}
+  var bgm=document.getElementById("bgm"),mus=document.getElementById("mus");
+  /* music starts on the tap (browsers allow sound only after a tap); the video plays silent under it */
+  function music(){if(!bgm.paused||mus.getAttribute("aria-pressed")==="true")return;bgm.volume=.7;var q=bgm.play();if(q&&q.catch)q.catch(function(){});mus.hidden=false}
+  mus.addEventListener("click",function(){var off=mus.getAttribute("aria-pressed")!=="true";mus.setAttribute("aria-pressed",off);mus.textContent=off?"Music off":"Music on";mus.setAttribute("aria-label",off?"Play music":"Mute music");if(off)bgm.pause();else{var q=bgm.play();if(q&&q.catch)q.catch(function(){})}});
+  function open(){if(busy)return;busy=true;st.classList.add("playing");vid.currentTime=0;vid.muted=true;music();
+    var p=vid.play();if(p&&p.catch)p.catch(reveal)}
+  document.getElementById("tap").addEventListener("click",open);
+  document.getElementById("skip").addEventListener("click",reveal);
+  vid.addEventListener("ended",reveal);
+  document.getElementById("again").addEventListener("click",function(){st.classList.remove("revealed","playing");vid.pause();vid.currentTime=0;busy=false;setTimeout(function(){document.getElementById("tap").focus()},400)});
+})();
+</script>
+</body>
+</html>
