@@ -1,6 +1,7 @@
 /* FTA holiday decoration: Christmas lights along the top and falling red, green, white and gold snow
    on every page that loads this file. Turns itself off after Jan 6, 2027, so it can stay in place. */
 (function () {
+  var me = (document.currentScript || {}).src || "https://myfortunetax.com/snow.js";
   if (new Date() > new Date("2027-01-07T00:00:00-05:00")) return;
   if (document.getElementById("fta-snow")) return; // loaded twice (site header + page): run once
 
@@ -83,4 +84,9 @@
     if (!logo.complete) logo.addEventListener("load", place);
     addEventListener("resize", place);
   }
+
+  // New Year design on the same pages (new-year.js, same folder); it turns itself off after Jan 3, 2027
+  var ny = document.createElement("script");
+  ny.src = new URL("new-year.js", me);
+  root.appendChild(ny);
 })();
