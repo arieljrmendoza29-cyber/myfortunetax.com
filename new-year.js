@@ -1,6 +1,6 @@
-/* FTA New Year design, loaded by snow.js. Every page: fireworks, and the logo pig blows a torotot.
+/* FTA New Year design, loaded by snow.js. Every page: confetti along the top, fireworks for a visitor's first 30 seconds on the site, and the logo pig blows a torotot.
    Homepage also: countdown card, gold 2027 balloons, one fall of confetti and the left side of the pop-up form.
-   Turns itself off after Jan 3, 2027 (Eastern). Snow and lights come from snow.js.
+   Turns itself off after Jan 3, 2027 (Eastern).
    To test another moment, add ?new-year=2027-01-01T00:00:00-05:00 to the page address. */
 (function () {
   var MIDNIGHT = Date.parse("2027-01-01T00:00:00-05:00"), SEASON = Date.parse("2027-01-02T00:00:00-05:00"), END = Date.parse("2027-01-04T00:00:00-05:00");
@@ -8,15 +8,21 @@
   function now() { return Date.now() + skew; }
   var hero = document.querySelector(".ftx .hero"), frame = hero && hero.querySelector(".frame");
   if (now() >= END) return;
+  // fireworks: only the first 30 seconds of a visit, counted across pages
+  var since = Date.now();
+  try { since = +sessionStorage.getItem("ny-since") || since; sessionStorage.setItem("ny-since", since); } catch (e) {} // storage blocked: count this page only
+  function quiet() { return Date.now() - since > 30000; }
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var BRIGHT = ["#FFD56B", "#FF5A5F", "#3DDC97", "#5BB8FF", "#C58BFF", "#FF8AD1", "#FFF3D2"]; // fireworks on dark sections
   var DEEP = ["#B8892F", "#C4262C", "#006B43", "#1F5FBF", "#7A3DB8", "#C2338A"]; // fireworks on white and ivory sections
+  var STRIP = ["#EACD91", "#B8892F", "#2FA878", "#006B43", "#FFF3D2"]; // top confetti: seen on black and on white menus
   var COLORS = ["#EACD91", "#FFF3D2", "#D9BC82", "#2FA878", "#FAF6EC"];
   var BOOK = "https://links.myfortunetax.com/widget/booking/nb2GYnfODs4HN8FcD3og";
 
   var st = document.createElement("style");
   st.textContent =
     ".ny-fire,.ny-confetti,.ny-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ny-fire{z-index:0}.ny-confetti,.ny-sky{position:fixed;z-index:8998}" +
+    ".ny-strip{position:fixed;left:0;top:0;width:100%;height:36px;pointer-events:none;z-index:8999;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}" +
     ".ftx .ny-card{position:absolute;z-index:3;right:0;bottom:calc(100% + 36px);width:min(100%,430px);background:rgba(10,10,10,.88);border:1px solid var(--gold);padding:18px 22px 16px;text-align:center;color:#fff}" +
     ".ftx .ny-card small{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}" +
     ".ftx .ny-time{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0}" +
@@ -54,7 +60,7 @@
   place(); phone.addEventListener("change", place);
   function tick() {
     var t = now(), left = Math.ceil((MIDNIGHT - t) / 1000), state = t >= END ? "end" : t >= SEASON ? "open" : left > 0 ? "count" : "new";
-    if (state === "end") { clearInterval(timer); document.querySelectorAll(".ny-card,.ny-fire,.ny-sky,.ny-2027,.ny-horn").forEach(function (e) { e.remove(); }); if (hat) hat.style.display = ""; if (side) { side.classList.remove("ny-side"); side.innerHTML = sideWas; } return; }
+    if (state === "end") { clearInterval(timer); document.querySelectorAll(".ny-card,.ny-fire,.ny-sky,.ny-strip,.ny-2027,.ny-horn").forEach(function (e) { e.remove(); }); if (side) { side.classList.remove("ny-side"); side.innerHTML = sideWas; } return; }
     if (frame && state !== shown) {
       var book = ' <a href="' + BOOK + '" target="_blank" rel="noopener">Book now</a>';
       var line = "<p>Our 2027 tax season " + (state === "open" ? "is open." : "starts January 2.") + book + "</p>";
@@ -77,8 +83,8 @@
     }).join("") + "</svg>";
   if (frame) frame.insertAdjacentHTML("beforeend", BALLOONS);
 
-  // the logo pig blows a torotot (New Year horn); the Santa hat from snow.js comes back when the New Year parts end
-  var logo = document.querySelector('img[src*="logo-white"]'), hat = logo && logo.parentNode.querySelector("span[aria-hidden]");
+  // the logo pig blows a torotot (New Year horn)
+  var logo = document.querySelector('img[src*="logo-white"]');
   function addHorn(logo) {
     logo.parentNode.style.position = "relative";
     logo.insertAdjacentHTML("afterend", '<svg class="ny-horn" viewBox="0 0 641 168" aria-hidden="true"><g transform="translate(130 108) rotate(3)"><g class="ny-toot">' +
@@ -89,7 +95,6 @@
     var horn = logo.nextElementSibling;
     new ResizeObserver(function () { horn.style.cssText = "left:" + logo.offsetLeft + "px;top:" + logo.offsetTop + "px;width:" + logo.offsetWidth + "px;height:" + logo.offsetHeight + "px"; }).observe(logo); // the logo shrinks when the page scrolls
   }
-  if (hat) hat.style.display = "none";
   if (logo) addHorn(logo);
 
   function canvas(name, host) {
@@ -182,10 +187,11 @@
     var list = [], last = 0, next = 0, volley = scrollY;
     requestAnimationFrame(function step(ms) {
       if (!layer.cv.isConnected) return;
+      if (quiet() && (!list.length || !seen())) return layer.cv.remove(); // the last ones finish, then it stays clear
       var dt = Math.min(.05, (ms - last) / 1000 || 0); last = ms;
       if (seen()) {
         var s = layer.size(), moved = Math.abs(scrollY - volley) > innerHeight * .6;
-        if ((ms > next || moved) && !busy()) {
+        if ((ms > next || moved) && !busy() && !quiet()) {
           for (var i = moved ? 3 : 1; i--;) { var b = make(s[0], s[1]); if (b) { if (ms > nextShape) { shape(b, s[0], layer === fire); nextShape = ms + 10000; } b.age = -i * .25; list.push(b); } } // three together each time a new section comes up
           if (moved) volley = scrollY;
           next = ms + gap + Math.random() * gap;
@@ -195,11 +201,27 @@
       requestAnimationFrame(step);
     });
   }
+  // light confetti along the very top of every page, fading out before the words
+  (function () {
+    var c = canvas("ny-strip", document.body), prev = 0;
+    var bits = Array.from({ length: Math.round(Math.min(innerWidth, 2600) / 20) }, function (_, i) { return { x: Math.random(), y: Math.random() * 48, v: 7 + Math.random() * 12, s: 5 + Math.random() * 5, a: Math.random() * 6, c: STRIP[i % STRIP.length] }; });
+    requestAnimationFrame(function step(ms) {
+      if (!c.cv.isConnected) return;
+      var dt = Math.min(.05, (ms - prev) / 1000 || 0), w = c.size()[0], g = c.g; prev = ms;
+      bits.forEach(function (b) {
+        b.y = (b.y + b.v * dt) % 48; b.a += dt * 1.6;
+        g.save(); g.translate(b.x * w + Math.sin(b.a) * 6, b.y - 8); g.rotate(b.a); g.scale(1, .35 + .65 * Math.abs(Math.cos(b.a))); g.fillStyle = b.c; g.fillRect(-b.s / 2, -b.s / 3, b.s, b.s * .66); g.restore();
+      });
+      if (!still) requestAnimationFrame(step);
+    });
+  })();
+  if (quiet()) { if (frame && !still) confetti(); return; }
   var fire = frame && canvas("ny-fire", hero);
   var pop = side && canvas("ny-fire", side);
   if (still) { // motion turned off: a still picture in the homepage banner, no confetti
     if (frame) { var z = fire.size(); [1.25, 1.4, 1.6].forEach(function (a) { var b = heroBurst(z[0], z[1]); b.age = a; draw(fire.g, b); }); }
     if (side) { var q = pop.size(); [1.3, 1.5].forEach(function (a) { var b = sideBurst(q[0], q[1]); b.age = a; draw(pop.g, b); }); }
+    setTimeout(function () { document.querySelectorAll(".ny-fire").forEach(function (e) { e.remove(); }); }, 30000 - (Date.now() - since));
     return;
   }
   if (frame) show(fire, heroBurst, function () { return scrollY < hero.offsetHeight; }, 280);
