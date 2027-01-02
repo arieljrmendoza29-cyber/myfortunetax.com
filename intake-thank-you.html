@@ -58,6 +58,7 @@ h1 path{fill:none;stroke:#00492F;stroke-width:3;stroke-linecap:round;stroke-dash
 @keyframes glow{from{opacity:.25}to{opacity:1}}
 @media (max-width:480px){.glow{display:block}}
 @media (prefers-reduced-motion:reduce){.glow,.glow::before{animation:none}.btn,.btn::after{transition:none}}
+.card .with{font-size:clamp(15px,4.4vw,19px);padding:12px 16px;border:1px solid rgba(10,10,10,.35);border-radius:999px}.card .with strong{color:#003D27;white-space:nowrap}.with[hidden]{display:none}
 </style></head><body>
 <main class="marble" data-particles="234,205,145">
 <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17543A"/><stop offset="1" stop-color="#003D27"/></linearGradient></defs>
@@ -67,6 +68,7 @@ h1 path{fill:none;stroke:#00492F;stroke-width:3;stroke-linecap:round;stroke-dash
 <div class="band"><img class="logo" src="img/logo-white.webp" alt="Fortune Tax Advisors" width="641" height="168"></div>
 <div class="eyebrow">Intake form received</div>
 <h1 aria-label="Thank you!"><span aria-hidden="true"><i style="--n:0">T</i><i style="--n:1">h</i><i style="--n:2">a</i><i style="--n:3">n</i><i style="--n:4">k</i> <em><i style="--n:5">y</i><i style="--n:6">o</i><i style="--n:7">u</i><i style="--n:8">!</i><svg viewBox="0 0 120 14" preserveAspectRatio="none"><path pathLength="1" d="M3 9C30 2 62 3 117 7"/></svg></em></span></h1>
+<p class="with" id="with" hidden>You chose: <strong></strong></p>
 <p>We received your intake form. Check your <strong>email</strong> (and <strong>text messages</strong>, if you opted in) for your <strong>MyTaxOffice</strong> app link and your passcode.</p>
 <p class="next">What to do next</p>
 <p>Download the app, tap <strong>Register</strong> and upload your documents.</p>
@@ -79,6 +81,8 @@ h1 path{fill:none;stroke:#00492F;stroke-width:3;stroke-linecap:round;stroke-dash
 <p class="small">Questions? Call or text <a href="tel:+15865005390">(586) 500-5390</a><br>or email <a href="mailto:info@myfortunetax.com">info@myfortunetax.com</a></p>
 </div>
 </main>
+<script>/* the form sends ?p=preparer; only names on this list are shown, anything else keeps the general message */(function(){var p=new URLSearchParams(location.search).get("p"),none="No preference \u2013 first available preparer",team=["Alonna Stigger", "Angela Brown", "Brandy Pore", "Charlotte Payne", "Keisha Sanford", "Laran Morton", "Mariah Allen", "Noora Altai", "Samara Dean", "Shannon Potts", "Tenna Harris"];if(p!==none&&team.indexOf(p)<0)return;var w=document.getElementById("with");w.lastElementChild.textContent=p===none?"First available preparer":p;w.hidden=false;})()</script>
+
 <script>
 /* gold particle drift: rises slowly behind sections marked data-particles="r,g,b" */
 (function(){
