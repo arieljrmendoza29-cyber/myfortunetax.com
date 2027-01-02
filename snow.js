@@ -4,7 +4,7 @@
   var nav = document.querySelector(".ftx .nav,.ftx .x-nav");
   if (!nav || document.getElementById("fta-time")) return; // no site menu, or loaded twice
   // large screens: the menu links were too wide and touched the Book Now button
-  document.head.insertAdjacentHTML("beforeend", "<style>@media (min-width:1367px){.ftx .menu,.ftx .x-menu{gap:26px}}</style>");
+  document.head.insertAdjacentHTML("beforeend", "<style>@media (min-width:1367px){html .ftx .menu,html .ftx .x-menu{gap:26px}}</style>");
   var frame = document.querySelector(".ftx .hero .frame"), box = document.createElement("div");
   box.id = "fta-time";
   // America/Detroit switches between EST and EDT by itself
